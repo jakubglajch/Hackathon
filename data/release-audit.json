@@ -1,0 +1,354 @@
+{
+  "passes": 10,
+  "archive_checked_at_utc": "2026-12-04T20:16:55.0356153Z",
+  "files": 14,
+  "fresh_archive_matches": 14,
+  "spectra": 28,
+  "max_errors": {
+    "dft": 3.261650242002728e-15,
+    "scipy_fft": 1.6667795129466247e-16
+  },
+  "output_sha256": "d7ddb2fa5ed6e9f965400b399eda9c3e40271bb6f0657747af4a022716274f32",
+  "assets": [
+    {
+      "path": "data/audit/Q04_SAP.png",
+      "sha256": "0bc5de3bb14f1a0650c0d620dbe7960a31cebe9237f29a12be7c2bb49f430bcd"
+    },
+    {
+      "path": "data/audit/Q05_SAP.png",
+      "sha256": "2fb94e11066c4678c00fd05b5269da84fd6ed95c1276ae2c614421fdfe0a064d"
+    },
+    {
+      "path": "data/audit/Q06_SAP.png",
+      "sha256": "6478c6f3f5005afe78303c40dbdacaa7a0e9f3fb44081e44ee893d2e910c0bf6"
+    },
+    {
+      "path": "data/audit/Q07_SAP.png",
+      "sha256": "21bc4f8f0e25d6617ed3fceb014fc247a2c98e2d8eaa360301bc3aa59cac2024"
+    },
+    {
+      "path": "data/audit/Q08_SAP.png",
+      "sha256": "f57ab642455c73ed2381650faca371d111b6e9ff2910dadeec56c1ab9a0bd781"
+    },
+    {
+      "path": "data/audit/Q09_SAP.png",
+      "sha256": "0efc783b1d0b301feacff4b0d7ebad1c03bf22fde2955b097aafa59723b67a94"
+    },
+    {
+      "path": "data/audit/Q10_SAP.png",
+      "sha256": "a26affd20f6c55b4d4a62f207607a311499d845dc670fbb9df805b803296c1f6"
+    },
+    {
+      "path": "data/audit/Q11_SAP.png",
+      "sha256": "ab58fdf60fdf4570b902caa86a0e574552636b43be741dbc2635c3a9a3ab0bfc"
+    },
+    {
+      "path": "data/audit/Q12_SAP.png",
+      "sha256": "285f848dc46d5d8440ef142f5e10196ee7113e8e3ec63e276d586b03a6bcf732"
+    },
+    {
+      "path": "data/audit/Q13_SAP.png",
+      "sha256": "6bb626c75a8912c3b2f5df5250343c3ea1445e753dada84d794b9f6cbd3f2f9c"
+    },
+    {
+      "path": "data/audit/Q14_SAP.png",
+      "sha256": "f3c2b39f1e55dbcf55507a18dd6334ed95a7250bec41242af6676ab20bcd1121"
+    },
+    {
+      "path": "data/audit/Q15_SAP.png",
+      "sha256": "537f398cca2ed635f5a5dfee3313206fef367a685099f14b0c6e6949761b4d67"
+    },
+    {
+      "path": "data/audit/Q16_SAP.png",
+      "sha256": "7d7fb835280c0e0a9ee0e7f674e3f50f9aab3ea12738f01bd2c3eacfb3c61893"
+    },
+    {
+      "path": "data/audit/Q17_SAP.png",
+      "sha256": "f8076b8cd4ba5a43dcfa6998af6b9085d68b27031b3bf5904d3f96ad8d412abc"
+    },
+    {
+      "path": "data/fourier/fourier.json",
+      "sha256": "8b39ddfe33d67f091f2986b4436faee9adffe3437ef93bbb71b12d55102a08f6"
+    },
+    {
+      "path": "data/fourier/Q04_hann.png",
+      "sha256": "8f66174b0176e58be2f4a5957f0e434325938b030a87b89eb153e1e2e0e053ad"
+    },
+    {
+      "path": "data/fourier/Q04_rect.png",
+      "sha256": "61ef6ba6cc9e49cb0c962a344765c9c1104bbc57745765679a421b5a973c4fb1"
+    },
+    {
+      "path": "data/fourier/Q05_hann.png",
+      "sha256": "b1c6aa22bd5ac68af6d119fa31be03a8b9c1710527bba92acaa4e33e4566ab8a"
+    },
+    {
+      "path": "data/fourier/Q05_rect.png",
+      "sha256": "22f42383fedbc47a0307cfb3417592066391100fec708141ca21fa31a74ce5a4"
+    },
+    {
+      "path": "data/fourier/Q06_hann.png",
+      "sha256": "2b46ae1eab8f7cfefe140fd8920d0f998b4855fbf70b35043b5af27f12bfdbc6"
+    },
+    {
+      "path": "data/fourier/Q06_rect.png",
+      "sha256": "e9a41334cf579993ab79d0534c30a4d6643b57c8187b817be03d462386c943bf"
+    },
+    {
+      "path": "data/fourier/Q07_hann.png",
+      "sha256": "65013b4f5cbe6a7641694dbc4b12ed5700fabe045fc9e6c67422601b113e3246"
+    },
+    {
+      "path": "data/fourier/Q07_rect.png",
+      "sha256": "90cab8569ebed2fc9ed20145fa56a2c55c1ebed670b649055ce0dd55dc3944ff"
+    },
+    {
+      "path": "data/fourier/Q08_hann.png",
+      "sha256": "aea9f8212b78e0c9c517968aee68e3f24c1e6bb5e58ba007372ba273b7b4cc34"
+    },
+    {
+      "path": "data/fourier/Q08_rect.png",
+      "sha256": "4d664425b9418c44d5b3da610175e7d6a20ae83f7550632e033bfb7e4d8bb253"
+    },
+    {
+      "path": "data/fourier/Q09_hann.png",
+      "sha256": "2d1c956b30c1f32959c6c0a67322e4872cb253342d4656b272f7597145dcd8f3"
+    },
+    {
+      "path": "data/fourier/Q09_rect.png",
+      "sha256": "e277f3b0a39b1664beafa9480003875c759528fec8bc8ee4d7dc550b8db6cd35"
+    },
+    {
+      "path": "data/fourier/Q10_hann.png",
+      "sha256": "0044ab4733895e163eb3107271c3bc80331207d711a941e4c089c0a37f8222d5"
+    },
+    {
+      "path": "data/fourier/Q10_rect.png",
+      "sha256": "5162844b698b33e1d3a7d0ec9622c758b4af533a0b12ccc9890d6597b273c7e1"
+    },
+    {
+      "path": "data/fourier/Q11_hann.png",
+      "sha256": "f5751fbbe07e597fd9ffc8f310b73c6b0bd7b0fa48e4425f4bdaa8594a4b3248"
+    },
+    {
+      "path": "data/fourier/Q11_rect.png",
+      "sha256": "c83255a2a91d35a635b22609026c5fd30059a81fc5896675304f77a60bd9b200"
+    },
+    {
+      "path": "data/fourier/Q12_hann.png",
+      "sha256": "00b7a347835265c3785efd07d8366b58db340af0f44c19455f5b8f445cdab5f5"
+    },
+    {
+      "path": "data/fourier/Q12_rect.png",
+      "sha256": "268567aec7213b6948a723ef809e3e1fb24a4f0860c77bb1fba86482f4e7d732"
+    },
+    {
+      "path": "data/fourier/Q13_hann.png",
+      "sha256": "4ac199611cc171d0a3f48367b0c4d961ba0b00466be28940c1f16f99e1b00251"
+    },
+    {
+      "path": "data/fourier/Q13_rect.png",
+      "sha256": "7d899904b6dec6f12653d1292fca983271bc8c8ce5e83ca56b604424b6e7ec34"
+    },
+    {
+      "path": "data/fourier/Q14_hann.png",
+      "sha256": "b20e9f5882c52bbc13d2c93d29df731e59fc729c789c9df67e294e7b562a003e"
+    },
+    {
+      "path": "data/fourier/Q14_rect.png",
+      "sha256": "d77b3856bb0ef2c32cb9c9deb7b5e042e5f3cb68393aca7e09bc320cbb231810"
+    },
+    {
+      "path": "data/fourier/Q15_hann.png",
+      "sha256": "c1f395c4f69cfae94af2d230bdb727ab06364544d1ebd2bfa8b40c91beac3df4"
+    },
+    {
+      "path": "data/fourier/Q15_rect.png",
+      "sha256": "c35c0350eb47ad645b22b7d513ba0ecccb3bb0f182699a21c298c398fc8d542f"
+    },
+    {
+      "path": "data/fourier/Q16_hann.png",
+      "sha256": "f6153b45121d25a93493d7faf5aafe4328cfe9094bd3be75d9ab92f18db50a37"
+    },
+    {
+      "path": "data/fourier/Q16_rect.png",
+      "sha256": "a3889e3fbcd6ec4c5afbb5d41ee68e786343dbddfcd0a628b0c11e0a7a105191"
+    },
+    {
+      "path": "data/fourier/Q17_hann.png",
+      "sha256": "b424e3f35c8f586ed4e7350723b1aa56e164118d6310aecf6d157207ed1e7f0f"
+    },
+    {
+      "path": "data/fourier/Q17_rect.png",
+      "sha256": "03e380bccce3deb0ab2792f5dad841e0f0b36139d3dfceeb49c3f2915344812a"
+    },
+    {
+      "path": "data/mast-listing.xml",
+      "sha256": "ce5dce1399975795587b31e95dc22d85ba250c336fbe06c119a5c35c3fe73282"
+    },
+    {
+      "path": "data/mast-recheck.json",
+      "sha256": "1f048e6bce232a910572c036b751355c346bcb57ecab14c24df5193b5410cd6f"
+    },
+    {
+      "path": "data/mathematics/equations_01.png",
+      "sha256": "32faf6b912bef7881372ca5c6d23f1d4863d07b08e070c30c1a501674fc42e82"
+    },
+    {
+      "path": "data/mathematics/equations_02.png",
+      "sha256": "72ebd9add4c9160d143fa5225b8c8a6e584c1eb5536a014e30ca521411120792"
+    },
+    {
+      "path": "data/mathematics/equations_03.png",
+      "sha256": "65d0d1731ac102cab9cafe25bdc5238ca6e761a8cf95e73048d23df5eba2cf4d"
+    },
+    {
+      "path": "data/mathematics/equations_04.png",
+      "sha256": "b0aedf27f7ce737f1e425fec83c333cc7e00eb796d6ff13011bebf7aa13aa4fe"
+    },
+    {
+      "path": "data/mathematics/equations_05.png",
+      "sha256": "f4b439b27cfa432ebb24cc40e72518adcd4305c9db5239c933a0e727c8b0cb8e"
+    },
+    {
+      "path": "data/mathematics/equations_06.png",
+      "sha256": "63496bd721b23d69dac593f28a38288f4fe8434932b72ec70d2245da54ad5a9c"
+    },
+    {
+      "path": "data/mathematics/mathematics.json",
+      "sha256": "5b5bbac0e6e937844b90b102b3b5e5708779b1e0df1a57c3148866351dd7e221"
+    },
+    {
+      "path": "data/prepared/Q04_prepared.csv",
+      "sha256": "85e20a9aeb0908bddb95546d9e22f49b234bf681c5888450e02790a32eea6a01"
+    },
+    {
+      "path": "data/prepared/Q04_prepared.png",
+      "sha256": "927030fd3814d1b554e8a4fc47bd06619fd4369b96489b8b5f70739e640d7f99"
+    },
+    {
+      "path": "data/prepared/Q05_prepared.csv",
+      "sha256": "856053bae013c6ed7ce5ae8fe83052c44f7f9079ea6fd31526720dd6859dd93e"
+    },
+    {
+      "path": "data/prepared/Q05_prepared.png",
+      "sha256": "add1acb52d5b69694aa56707caaffa6646006127027c9358650a6a59912468fe"
+    },
+    {
+      "path": "data/prepared/Q06_prepared.csv",
+      "sha256": "1dad69479db5ecfd995047d29a4ccec1421400e1482892d8d6243508cb5f14ba"
+    },
+    {
+      "path": "data/prepared/Q06_prepared.png",
+      "sha256": "6a92c82b8e2e2d73ed49f931d1bcb771047ea8f03f35bfd9de2ed024669238ab"
+    },
+    {
+      "path": "data/prepared/Q07_prepared.csv",
+      "sha256": "089b4d049900c739657b3ce1526d65a2b9e26559b344e204b14bd7a5644a331c"
+    },
+    {
+      "path": "data/prepared/Q07_prepared.png",
+      "sha256": "dd2992e532967f429fc7ca09d528e52e94b141da90e804d0722c546b6a27fb47"
+    },
+    {
+      "path": "data/prepared/Q08_prepared.csv",
+      "sha256": "e652198537ebc20f0d098abf68d07a233729c28d6d5b0117a337a54bbbfbd9f5"
+    },
+    {
+      "path": "data/prepared/Q08_prepared.png",
+      "sha256": "a72f017264ae10b95c373d62ba5f3d36b2c52a6b093253cdb34c0dcd8be9fa45"
+    },
+    {
+      "path": "data/prepared/Q09_prepared.csv",
+      "sha256": "be7e5b060bbac3ec95d056679857b09b18a46f70460b2d1d2e69ab9fb7112998"
+    },
+    {
+      "path": "data/prepared/Q09_prepared.png",
+      "sha256": "9b94483c3d833a731a7e465f46770fbfe2d24e629029f0888b7f1d566d119545"
+    },
+    {
+      "path": "data/prepared/Q10_prepared.csv",
+      "sha256": "abd1f00f5f3b314073115270789e77ac0852c92b28ed8237893b7e75826eafd6"
+    },
+    {
+      "path": "data/prepared/Q10_prepared.png",
+      "sha256": "19790c606de2d88b66f8aa634a569b3015293b1c62a6bbeae4656c7579b6e3b8"
+    },
+    {
+      "path": "data/prepared/Q11_prepared.csv",
+      "sha256": "ba29950689cdee8706438cedb571cbe5df0e19626ae4e4d33b1a31be5727694b"
+    },
+    {
+      "path": "data/prepared/Q11_prepared.png",
+      "sha256": "39d098b000d6bd817b99a438076c18d3f2212fd014023ab18746325315e56e66"
+    },
+    {
+      "path": "data/prepared/Q12_prepared.csv",
+      "sha256": "5778b99c5bb8a4292894553b6d5388a2e31da891bb0911beb4c39978b0aa10b2"
+    },
+    {
+      "path": "data/prepared/Q12_prepared.png",
+      "sha256": "4ff9bc5657f2e57871a97a9a6a0dc41686b507cb5f92b9fc7915e406c78a9278"
+    },
+    {
+      "path": "data/prepared/Q13_prepared.csv",
+      "sha256": "7b270ea33bcb444767d8a125e57da7c7792bc2480518d5f05cf15d5da1264d12"
+    },
+    {
+      "path": "data/prepared/Q13_prepared.png",
+      "sha256": "3307d83faead4aab3913f5e94506392ade6e0d60df68007d8af602af6125dae3"
+    },
+    {
+      "path": "data/prepared/Q14_prepared.csv",
+      "sha256": "d59c4daee56206642397be834c01f0a394213edd2fa2cf054d54791f2141f7ca"
+    },
+    {
+      "path": "data/prepared/Q14_prepared.png",
+      "sha256": "1a72330d3ef0828c8e614a4395740b2f151672ff25ec1bc1046b9bcf0ae39dc1"
+    },
+    {
+      "path": "data/prepared/Q15_prepared.csv",
+      "sha256": "79fca35ffa0ad97b47e6cb788b516e10b5e6db96834d62da1fa32de7358b1cbf"
+    },
+    {
+      "path": "data/prepared/Q15_prepared.png",
+      "sha256": "39902eb3e7b85535b8e41a01c00f5e6c3c8eaa180e8b1b37adfa325b48f70a33"
+    },
+    {
+      "path": "data/prepared/Q16_prepared.csv",
+      "sha256": "6ec6a20128f9bc2f94cc503fe23e3cda6d9d0c85fb1e1d709c479949212df4de"
+    },
+    {
+      "path": "data/prepared/Q16_prepared.png",
+      "sha256": "84f7a41c63b60b7eb7eabf568c9d2223459fe230febec2f19938d0ae40918bba"
+    },
+    {
+      "path": "data/prepared/Q17_prepared.csv",
+      "sha256": "d991f30d4101c71e4df6ff89513e68770b02ecd443db1027ef72ead7c44b7e4c"
+    },
+    {
+      "path": "data/prepared/Q17_prepared.png",
+      "sha256": "31f256065573d6d5a6f9ce8aa94ac3ec55544585c809915c29edbf8c2fe2d49d"
+    },
+    {
+      "path": "data/prepared/segments.json",
+      "sha256": "38b1a393d06d2953f6f78f03181d23f9b7bd05cd6b9b4ee9aca2c27593ba61b8"
+    },
+    {
+      "path": "data/provenance.json",
+      "sha256": "07ad4290e3841d24746b46a476ffffdc64f203bf74e9aea2e0472cb4ebd49a9b"
+    },
+    {
+      "path": "data/targets.csv",
+      "sha256": "ca185d6d0bc12e0aab30430e74326a80ea5ecb3e7253ab4bca40262e091197e8"
+    },
+    {
+      "path": "MATH.md",
+      "sha256": "a6f50c124eecdcb2ef2464ac9008512a6c976cffea610ba656fe4b68e6b1f3b5"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "sha256": "af45c0ea70ab05015c2e231d8e82bd09aea77e596e90fc30bd08bb1a7ba030ce"
+    }
+  ]
+}

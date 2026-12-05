@@ -1,0 +1,107 @@
+target:
+  name: Zw 229-15
+  kic: 6932990
+  ra_icrs: '19 05 25.9385931648'
+  dec_icrs: '+42 27 39.759455520'
+  catalog_url: 'https://simbad.harvard.edu/simbad/sim-id?Ident=Z+229-15'
+  coordinates_url: 'https://simbad.idia.ac.za/simbad/sim-ref?bibcode=2021A%26A...645A..18D&simbo=on'
+  tolerance_arcsec: 10
+kepler:
+  cadence_minutes: 29.4
+  cadence_relative_tolerance: 0.01
+  min_quarter: 0
+  max_quarter: 17
+  start: '2009-01-01'
+  end_exclusive: '2014-01-01'
+  bjd_reference: 2454833
+  flux_unit: e-/s
+  quality_good: 0
+  loss_warning_fraction: 0.20
+archive:
+  name: MAST / STScI Kepler (AWS Open Data)
+  base_url: 'https://stpubdata.s3.amazonaws.com'
+  registry_url: 'https://registry.opendata.aws/mast-kepler/'
+  prefix: 'kepler/public/lightcurves/0069/006932990/'
+fourier:
+  coefficient_atol: 1.0e-8
+  parseval_rtol: 1.0e-10
+  inverse_atol: 1.0e-12
+  filter_initial_fraction: 0.2
+release:
+  audit_passes: 10
+tess_3c273:
+  name: 3C 273
+  tic: 377297839
+  gaia: '3700386905605055360'
+  ra_icrs: '12 29 06.6998257176'
+  dec_icrs: '+02 03 08.597629980'
+  tolerance_arcsec: 10
+  seconds_per_day: 86400
+  bjd_reference: 2457000
+  cadence_relative_tolerance: 0.01
+  block_gap_days: 0.3
+  edge_trim_days: 0.5
+  quality_good: 0
+  aperture_radius: 2
+  annulus: [4, 7]
+  check_aperture_radius: 1.5
+  check_annulus: [3.8, 6.5]
+  max_aperture_offset_pixels: 0.5
+  background_sigma: 5
+  mad_to_sigma: 1.4826
+  min_aperture_correlation: 0.95
+  minimum_fft_samples: 30
+  dft_block_size: 64
+  coverage_url: 'https://mast.stsci.edu/tesscut/api/v0.1/sector?ra=187.2779154&dec=2.0523883&radius=0'
+  catalog_url: 'https://simbad.idia.ac.za/simbad/sim-id?Ident=%401940765&Name=3C+273&submit=submit'
+  products:
+    46:
+      method: SPOC SAP
+      file: S46_spoc.fits
+      repeat: S46_repeat.fits
+      cadence_seconds: 120
+      product_uri: 'mast:TESS/product/tess2021336043614-s0046-0000000377297839-0217-s_lc.fits'
+      url: 'https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3ATESS%2Fproduct%2Ftess2021336043614-s0046-0000000377297839-0217-s_lc.fits'
+    91:
+      method: TESScut AP
+      file: S91_cutout.fits
+      repeat: S91_repeat.fits
+      cadence_seconds: 200
+      url: 'https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=187.2779154&dec=2.0523883&x=17&y=17&units=px&sector=91'
+project_catalog:
+  - name: Zw 229-15
+    mission: Kepler
+    type: Seyfert 1
+    catalog_id: KIC 6932990
+    ra_icrs: '19 05 25.9385931648'
+    dec_icrs: '+42 27 39.759455520'
+    z: 0.02755006
+    absolute_b: NEOVERENÉ
+    catalog_source: 'https://simbad.harvard.edu/simbad/sim-id?Ident=Z+229-15'
+    redshift_source: 'SIMBAD, 2022ApJS..261....2K'
+    magnitude_source: 'SIMBAD udáva zdanlivú B magnitúdu.'
+  - name: 3C 273
+    mission: TESS
+    type: Kvazar
+    catalog_id: TIC 377297839
+    ra_icrs: '12 29 06.6998257176'
+    dec_icrs: '+02 03 08.597629980'
+    z: 0.158
+    absolute_b: '≈ −26'
+    catalog_source: 'https://simbad.harvard.edu/simbad/sim-id?Ident=3C+273 | MAST TIC v8, Gaia 3700386905605055360'
+    redshift_source: 'Schmidt (1963), Nature, 197, 1040, DOI 10.1038/1971040a0'
+    magnitude_source: 'Reeves, Wynn, O’Brien a Pounds (2002), MNRAS, 336, L56–L60, DOI 10.1046/j.1365-8711.2002.06038.x'
+comparison:
+  archive_prefix: 'kepler/public/lightcurves/0096/009650712/'
+  target:
+    name: KIC 9650712
+    alias: RX J1929.8+4622
+    kic: 9650712
+    ra_icrs: '19 29 50.4012314496'
+    dec_icrs: '+46 22 22.728003024'
+    catalog_url: 'https://simbad.idia.ac.za/simbad/sim-id?Ident=%40215177&Name=RX+J1929.8%2B4622&submit=submit'
+    coordinates_url: 'https://simbad.idia.ac.za/simbad/sim-ref?bibcode=2020MNRAS.497.3418P&simbo=on'
+    classification: Úzkočiarová Seyfertova galaxia typu 1
+    classification_source: 'Smith, Mushotzky, Boyd a Wagoner (2018), The Astrophysical Journal Letters, 860, L10'
+    classification_doi: '10.3847/2041-8213/aac88c'
+    tolerance_arcsec: 10

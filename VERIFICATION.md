@@ -1,0 +1,26 @@
+# Fourierova analýza optickej variability Zw 229-15 (Kepler) a 3C 273 (TESS)
+
+## Overenie meraní Keplera
+
+Pôvod, identita, obsah a opakovateľnosť meraní prešli auditom. Kontrola 5 uvádza najväčšie chyby z výpočtov priamo na reálnych meraniach bez okna a s Hannovým oknom.
+
+| Súbor | 1 Pôvod | 2 Identita | 3 Obsah | 4 Opakovateľnosť | 5 Fourier |
+|---|---|---|---|---|---|
+| kplr006932990-2010078095331_llc.fits | ✅ SHA-256 `ddd80808` | ✅ KIC 6932990 · 0.461″ | ✅ Q4 · DR25 · 29.425 min · e-/s · BJD 2455185.376 až 2455275.203 · 4397 → 3284 (25.31% vyradených · nad limitom: 281 neplatný čas alebo tok, 832 príznak SAP_QUALITY) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 7.82e-16 · Δ SciPy 0.00e+00 |
+| kplr006932990-2010174085026_llc.fits | ✅ SHA-256 `de8d2d25` | ✅ KIC 6932990 · 0.461″ | ✅ Q5 · DR25 · 29.425 min · e-/s · BJD 2455276.491 až 2455371.163 · 4634 → 3799 (18.02% vyradených) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 3.02e-15 · Δ SciPy 0.00e+00 |
+| kplr006932990-2010265121752_llc.fits | ✅ SHA-256 `55c17f89` | ✅ KIC 6932990 · 0.461″ | ✅ Q6 · DR25 · 29.424 min · e-/s · BJD 2455372.450 až 2455462.296 · 4398 → 3840 (12.69% vyradených) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 1.14e-15 · Δ SciPy 0.00e+00 |
+| kplr006932990-2010355172524_llc.fits | ✅ SHA-256 `cfef2a0e` | ✅ KIC 6932990 · 0.461″ | ✅ Q7 · DR25 · 29.423 min · e-/s · BJD 2455463.175 až 2455552.548 · 4375 → 3817 (12.75% vyradených) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 3.26e-15 · Δ SciPy 0.00e+00 |
+| kplr006932990-2011073133259_llc.fits | ✅ SHA-256 `aee8acb1` | ✅ KIC 6932990 · 0.461″ | ✅ Q8 · DR25 · 29.425 min · e-/s · BJD 2455568.363 až 2455635.345 · 3279 → 2641 (19.46% vyradených) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 1.45e-16 · Δ SciPy 0.00e+00 |
+| kplr006932990-2011177032512_llc.fits | ✅ SHA-256 `b9be92b9` | ✅ KIC 6932990 · 0.461″ | ✅ Q9 · DR25 · 29.426 min · e-/s · BJD 2455641.516 až 2455738.927 · 4768 → 4026 (15.56% vyradených) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 1.29e-15 · Δ SciPy 0.00e+00 |
+| kplr006932990-2011271113734_llc.fits | ✅ SHA-256 `95736fdf` | ✅ KIC 6932990 · 0.461″ | ✅ Q10 · DR25 · 29.424 min · e-/s · BJD 2455739.846 až 2455833.268 · 4573 → 3817 (16.53% vyradených) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 1.34e-15 · Δ SciPy 0.00e+00 |
+| kplr006932990-2012004120508_llc.fits | ✅ SHA-256 `c4a2de86` | ✅ KIC 6932990 · 0.461″ | ✅ Q11 · DR25 · 29.423 min · e-/s · BJD 2455834.208 až 2455931.325 · 4754 → 3733 (21.48% vyradených · nad limitom: 239 neplatný čas alebo tok, 782 príznak SAP_QUALITY) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 2.85e-15 · Δ SciPy 0.00e+00 |
+| kplr006932990-2012088054726_llc.fits | ✅ SHA-256 `14950618` | ✅ KIC 6932990 · 0.461″ | ✅ Q12 · DR25 · 29.425 min · e-/s · BJD 2455932.408 až 2456015.022 · 4044 → 2873 (28.96% vyradených · nad limitom: 140 neplatný čas alebo tok, 1031 príznak SAP_QUALITY) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 2.68e-15 · Δ SciPy 0.00e+00 |
+| kplr006932990-2012179063303_llc.fits | ✅ SHA-256 `6e888ae6` | ✅ KIC 6932990 · 0.461″ | ✅ Q13 · DR25 · 29.426 min · e-/s · BJD 2456015.737 až 2456106.057 · 4421 → 3702 (16.26% vyradených) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 1.62e-15 · Δ SciPy 0.00e+00 |
+| kplr006932990-2012277125453_llc.fits | ✅ SHA-256 `27ca81f8` | ✅ KIC 6932990 · 0.461″ | ✅ Q14 · DR25 · 29.424 min · e-/s · BJD 2456107.140 až 2456204.322 · 4757 → 3814 (19.82% vyradených) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 3.33e-16 · Δ SciPy 0.00e+00 |
+| kplr006932990-2013011073258_llc.fits | ✅ SHA-256 `af2eaa93` | ✅ KIC 6932990 · 0.461″ | ✅ Q15 · DR25 · 29.423 min · e-/s · BJD 2456206.488 až 2456304.136 · 4780 → 3905 (18.31% vyradených) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 2.59e-15 · Δ SciPy 0.00e+00 |
+| kplr006932990-2013098041711_llc.fits | ✅ SHA-256 `c949e814` | ✅ KIC 6932990 · 0.461″ | ✅ Q16 · DR25 · 29.425 min · e-/s · BJD 2456305.097 až 2456390.959 · 4203 → 3020 (28.15% vyradených · nad limitom: 654 neplatný čas alebo tok, 529 príznak SAP_QUALITY) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 1.45e-15 · Δ SciPy 0.00e+00 |
+| kplr006932990-2013131215648_llc.fits | ✅ SHA-256 `83d5dcd8` | ✅ KIC 6932990 · 0.461″ | ✅ Q17 · DR25 · 29.426 min · e-/s · BJD 2456392.226 až 2456424.002 · 1556 → 1171 (24.74% vyradených · nad limitom: 265 neplatný čas alebo tok, 120 príznak SAP_QUALITY) | ✅ SHA-256, všetky vzorky a výsledky zhodné | ✅ bez okna aj s Hannom · Δ DFT 1.94e-15 · Δ SciPy 0.00e+00 |
+
+Počty v kontrole 3 vyjadrujú vstupné riadky a riadky s konečným časom aj tokom a nulovým príznakom SAP_QUALITY. Ide o audit podmienok pred výberom súvislého úseku. Podrobné počty podľa dôvodu sú v `data/provenance.json`.
+
+Každý lokálny súbor bol porovnaný s veľkosťou a ETag v inventári MAST. Kontrola 4 znovu načítala FITS, zopakovala výpočty a porovnala SHA-256 súboru aj vzoriek.

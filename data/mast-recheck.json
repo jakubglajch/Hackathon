@@ -1,0 +1,103 @@
+{
+  "checked_at_utc": "2026-12-04T20:16:55.0356153Z",
+  "products": [
+    {
+      "quarter": 4,
+      "product": "kplr006932990-2010078095331_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2010078095331_llc.fits",
+      "bytes": 469440,
+      "sha256": "ddd80808951eeea09150fc6ea0885298fc2ba928a98954ba29cc79fa6971d6cc"
+    },
+    {
+      "quarter": 5,
+      "product": "kplr006932990-2010174085026_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2010174085026_llc.fits",
+      "bytes": 492480,
+      "sha256": "de8d2d25a277eb0f1623ebbca2cf630e82b1ffb91725b6794013ca6800cbf2bd"
+    },
+    {
+      "quarter": 6,
+      "product": "kplr006932990-2010265121752_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2010265121752_llc.fits",
+      "bytes": 469440,
+      "sha256": "55c17f89eeddc361f9987bfd7dbf5c085aeb06dfd794c6517792c713e0d5041a"
+    },
+    {
+      "quarter": 7,
+      "product": "kplr006932990-2010355172524_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2010355172524_llc.fits",
+      "bytes": 466560,
+      "sha256": "cfef2a0e45a9553e1d0f2eefbb039c8191431cb128b223b4dc0eecfd40064170"
+    },
+    {
+      "quarter": 8,
+      "product": "kplr006932990-2011073133259_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2011073133259_llc.fits",
+      "bytes": 357120,
+      "sha256": "aee8acb128a5b01913d69ffe4929a90066cb75cf4a7c863322a9df4239e1f840"
+    },
+    {
+      "quarter": 9,
+      "product": "kplr006932990-2011177032512_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2011177032512_llc.fits",
+      "bytes": 506880,
+      "sha256": "b9be92b9e31bf4035465142594f094b34272f762c2a05f3e59e02fcd5232d1b7"
+    },
+    {
+      "quarter": 10,
+      "product": "kplr006932990-2011271113734_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2011271113734_llc.fits",
+      "bytes": 486720,
+      "sha256": "95736fdfe374b68da8e871c6255acbf40b981722e96bedaf3322db3fe2a48df2"
+    },
+    {
+      "quarter": 11,
+      "product": "kplr006932990-2012004120508_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2012004120508_llc.fits",
+      "bytes": 506880,
+      "sha256": "c4a2de86e140aacdae26efea23fe428ffa3b8bd5415d8e12636301add8ca474a"
+    },
+    {
+      "quarter": 12,
+      "product": "kplr006932990-2012088054726_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2012088054726_llc.fits",
+      "bytes": 434880,
+      "sha256": "1495061809f69dc2fc102ddbecf8862bb73bcf6b462dbc341fe0febb58064e15"
+    },
+    {
+      "quarter": 13,
+      "product": "kplr006932990-2012179063303_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2012179063303_llc.fits",
+      "bytes": 472320,
+      "sha256": "6e888ae6ecdb3f72178ec6cd96722b8ff5fa879c9d5424052209eb9bd9d6341f"
+    },
+    {
+      "quarter": 14,
+      "product": "kplr006932990-2012277125453_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2012277125453_llc.fits",
+      "bytes": 506880,
+      "sha256": "27ca81f8199380d3aefb646f3d3f83439a19bb61bbdd47dfba17e5030384e595"
+    },
+    {
+      "quarter": 15,
+      "product": "kplr006932990-2013011073258_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2013011073258_llc.fits",
+      "bytes": 506880,
+      "sha256": "af2eaa93c31201ff1176dc35f5b14112d98c9f35ee25b4a43939424191857870"
+    },
+    {
+      "quarter": 16,
+      "product": "kplr006932990-2013098041711_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2013098041711_llc.fits",
+      "bytes": 449280,
+      "sha256": "c949e8140cca38f2e9e92d9b896a4008aa98bc3166aa821cb23812d0ae962f56"
+    },
+    {
+      "quarter": 17,
+      "product": "kplr006932990-2013131215648_llc.fits",
+      "url": "https://stpubdata.s3.amazonaws.com/kepler/public/lightcurves/0069/006932990/kplr006932990-2013131215648_llc.fits",
+      "bytes": 187200,
+      "sha256": "83d5dcd8b4b8a9d23c9d6b0b79dd445602d441b87db6ed81e90a32514ecfbfb0"
+    }
+  ]
+}

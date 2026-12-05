@@ -1,0 +1,22 @@
+{
+  "obsID": 71498623,
+  "obs_collection": "TESS",
+  "dataproduct_type": "timeseries",
+  "obs_id": "tess2021336043614-s0046-0000000377297839-0217-s",
+  "description": "Light curves",
+  "type": "S",
+  "dataURI": "mast:TESS/product/tess2021336043614-s0046-0000000377297839-0217-s_lc.fits",
+  "productType": "SCIENCE",
+  "productGroupDescription": "Minimum Recommended Products",
+  "productSubGroupDescription": "LC",
+  "productDocumentationURL": null,
+  "project": "SPOC",
+  "prvversion": "spoc-5.0.57-20220106",
+  "proposal_id": "G04048",
+  "productFilename": "tess2021336043614-s0046-0000000377297839-0217-s_lc.fits",
+  "size": 1984320,
+  "parent_obsid": 71498623,
+  "dataRights": "PUBLIC",
+  "calib_level": 3,
+  "filters": "TESS"
+}

@@ -1,0 +1,3 @@
+name,mission,type,catalog_id,ra_icrs,dec_icrs,z,absolute_b,catalog_source,redshift_source,magnitude_source
+Zw 229-15,Kepler,Seyfert 1,KIC 6932990,19 05 25.9385931648,+42 27 39.759455520,0.02755006,NEOVERENÉ,https://simbad.harvard.edu/simbad/sim-id?Ident=Z+229-15,"SIMBAD, 2022ApJS..261....2K",SIMBAD udáva zdanlivú B magnitúdu.
+3C 273,TESS,Kvazar,TIC 377297839,12 29 06.6998257176,+02 03 08.597629980,0.158,≈ −26,"https://simbad.harvard.edu/simbad/sim-id?Ident=3C+273 | MAST TIC v8, Gaia 3700386905605055360","Schmidt (1963), Nature, 197, 1040, DOI 10.1038/1971040a0","Reeves, Wynn, O’Brien a Pounds (2002), MNRAS, 336, L56–L60, DOI 10.1046/j.1365-8711.2002.06038.x"
