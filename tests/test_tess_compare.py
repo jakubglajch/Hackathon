@@ -51,6 +51,18 @@ def test_log_fit_recovers_line_from_only_positive_bins_in_bounds():
     assert fit.intercept == pytest.approx(1.)
 
 
+def test_log_fit_keeps_nearby_first_bin_on_lower_band_edge():
+    from src.agn.fourier import fit_log_power
+
+    spectrum = SimpleNamespace(
+        frequencies=np.array([0., .5889, .589601, 1.179202, 1.768803, 2.358404]),
+        power=np.array([9., 9., 9., 3., 2., 1.]),
+        resolution=.589601,
+    )
+    match = fit_log_power(spectrum, .589621, 1.768803)
+    np.testing.assert_array_equal(match.log_frequency, np.log10([.589601, 1.179202, 1.768803]))
+
+
 def test_comparison_reports_formal_slope_error_and_adjacent_noise():
     from prepare_tess_comparison import compare_log_power
 

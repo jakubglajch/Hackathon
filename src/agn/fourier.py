@@ -45,8 +45,10 @@ def fit_log_power(spectrum: Spectrum, minimum: float, maximum: float) -> LogPowe
     """Fit log10 power density against log10 frequency in a shared band."""
     frequency = spectrum.frequencies
     density = spectrum.power / spectrum.resolution
+    # Matched segments can differ by less than one cadence, shifting the first bins slightly.
+    lower_edge = minimum * (1 - 1e-3)
     use = (
-        (frequency > 0) & (frequency >= minimum) & (frequency <= maximum)
+        (frequency > 0) & (frequency >= lower_edge) & (frequency <= maximum)
         & (density > 0) & np.isfinite(density)
     )
     x = np.log10(frequency[use])

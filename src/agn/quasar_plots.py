@@ -45,16 +45,18 @@ def spectra_plot(path: Path, pairs: list, footer: str, sector: int, matched: boo
         finish(fig, path, PROJECT_TITLE, footer)
 
 
-def log_fit_plot(path: Path, fits: tuple, footer: str, sector: int, matched: bool) -> None:
+def log_fit_plot(path: Path, fits: tuple, summary: dict, footer: str, sector: int, matched: bool) -> None:
     with plt.style.context("dark_background"):
         fig, ax = plt.subplots(figsize=(12.5, 5), layout="constrained")
         chart_axis(ax)
-        for label, fit, color, marker in zip(SERIES, fits, (TEAL, VIOLET), ("o", "^"), strict=True):
+        for label, fit, key, color, marker in zip(
+            SERIES, fits, ("kepler", "tess"), (TEAL, VIOLET), ("o", "^"), strict=True
+        ):
             x = fit.log_frequency
             ax.scatter(x, fit.log_power, color=color, marker=marker, s=22, alpha=0.76, linewidths=0)
             endpoints = x[[0, -1]]
-            slope = f"{fit.slope:.2f}".replace(".", ",")
-            intercept = f"{fit.intercept:.2f}".replace(".", ",")
+            slope = f"{fit.slope:.2f} ± {summary[key]['slope_stderr']:.2f}".replace(".", ",").replace("-", "−")
+            intercept = f"{fit.intercept:.2f}".replace(".", ",").replace("-", "−")
             ax.plot(endpoints, fit.slope * endpoints + fit.intercept, color=color, linewidth=2.2,
                     label=f"{label}  ·  A = {slope}  ·  B = {intercept}  ·  n = {x.size}")
         mode = "Rovnaká efektívna dĺžka" if matched else "Najdlhšie súvislé úseky"

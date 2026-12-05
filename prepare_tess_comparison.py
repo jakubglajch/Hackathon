@@ -153,8 +153,8 @@ def prepare() -> None:
                   "log_matched": f"S{sector}_log_power_rovnake_T.png"}
         spectra_plot(data / images["full"], spectra[:2], footer, sector, False)
         spectra_plot(data / images["matched"], spectra[2:], footer, sector, True)
-        log_fit_plot(data / images["log_full"], full_points, footer, sector, False)
-        log_fit_plot(data / images["log_matched"], matched_points, footer, sector, True)
+        log_fit_plot(data / images["log_full"], full_points, record["log_fits"]["full"], footer, sector, False)
+        log_fit_plot(data / images["log_matched"], matched_points, record["log_fits"]["matched"], footer, sector, True)
         light_plot(data / images["curve"], [
             (f"Zw 229-15 · Kepler Q{product['quarter']}", curve.time, curve.relative,
              time[0], time[-1], config["kepler"]["bjd_reference"]),
@@ -217,7 +217,9 @@ def write_report(destination: Path, manifest: dict) -> None:
                 f"{noise['points_above_3x']}/{tess['points']} bodov TESS použitých vo fite."
             )
         rows.append("")
-    rows.extend(["Priamky majú tvar log₁₀ P = A log₁₀ f + B. Obe metódy najmenších štvorcov sa zhodujú "
+    rows.extend(["Priamky majú tvar log₁₀ P = A log₁₀ f + B. Dolná hranica pásma má toleranciu 0,1 %, "
+                 "aby sa pri takmer rovnako dlhých úsekoch zachovali blízke prvé koše FFT. Horná hranica je pevná. "
+                 "Obe metódy najmenších štvorcov sa zhodujú "
                  "s toleranciou 10⁻¹² pri každom koeficiente. ± je formálna štandardná chyba sklonu z regresie "
                  "(SciPy linregress).", "",
                  "Orientačný odhad bieleho šumu TESS je Δt krát výberový rozptyl rozdielov susedných "

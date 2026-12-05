@@ -8,7 +8,7 @@
     "dft": 3.261650242002728e-15,
     "scipy_fft": 1.6667795129466247e-16
   },
-  "output_sha256": "d7ddb2fa5ed6e9f965400b399eda9c3e40271bb6f0657747af4a022716274f32",
+  "output_sha256": "828bd944b39080c2ffe83b4e422f2e50907abd85d891fe4fcc1b4ebbb5a9b1a1",
   "assets": [
     {
       "path": "data/audit/Q04_SAP.png",
@@ -216,7 +216,7 @@
     },
     {
       "path": "data/mathematics/mathematics.json",
-      "sha256": "5b5bbac0e6e937844b90b102b3b5e5708779b1e0df1a57c3148866351dd7e221"
+      "sha256": "c8fe5c436f88d4b917c9b3b62d207e9aac32132e96577c4e89dfd026c4162af1"
     },
     {
       "path": "data/prepared/Q04_prepared.csv",
@@ -344,7 +344,7 @@
     },
     {
       "path": "MATH.md",
-      "sha256": "a6f50c124eecdcb2ef2464ac9008512a6c976cffea610ba656fe4b68e6b1f3b5"
+      "sha256": "f1037f32499d15b251913923ff0192eee491bb3bcf89ce1c085692c97fda962a"
     },
     {
       "path": "VERIFICATION.md",

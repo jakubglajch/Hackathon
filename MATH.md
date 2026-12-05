@@ -48,7 +48,7 @@ $$
 
 **Intuícia.** Vľavo sú pomalšie zmeny jasnosti, vpravo rýchlejšie. Pri zápornom sklone výkonová hustota s rastúcou frekvenciou klesá. Čím zápornejší je $A$, tým je pokles strmší. Pre každý objekt sa priamka počíta metódou najmenších štvorcov z kladných bodov v spoločnom frekvenčnom rozsahu.
 
-**Príklad.** Pri porovnaní rovnako dlhých úsekov v S46 vychádza $A$ = −2,13 pre Zw 229-15 a $A$ = −0,72 pre 3C 273. Pokles je strmší pri Zw 229-15. Výsledok opisuje tieto vybrané úseky.
+**Príklad.** Pri porovnaní približne rovnako dlhých úsekov v S46 vychádza $A$ = −2,14 ± 0,30 pre Zw 229-15 a $A$ = −0,72 ± 0,27 pre 3C 273. Do každého fitu vstupuje 41 bodov. Znak ± označuje formálnu štandardnú chybu sklonu. Pokles je strmší pri Zw 229-15 a výsledok opisuje tieto vybrané úseky.
 
 **Kód.** `src/agn/fourier.py`, funkcia `fit_log_power`.
 
