@@ -18,8 +18,8 @@ V sektore 91 sa dva súbory TESScut líšia kartami CHECKSUM a časovými koment
 - Najdlhší úsek TESS má 3773 vzoriek a efektívnu dĺžku 5.2408 d.
 - Rozdiel efektívnych dĺžok v páre s Keplerom je 4.87 s.
 
-- Najdlhšie úseky, pásmo 0.5896 až 24.4685 d⁻¹. Zw 229-15 má A = -2.1422, B = -5.7823 z 41 bodov. 3C 273 má A = -0.8137, B = -6.3471 z 125 bodov.
-- Rovnaká dĺžka, pásmo 0.5896 až 24.4685 d⁻¹. Zw 229-15 má A = -2.1349, B = -5.7904 z 40 bodov. 3C 273 má A = -0.7174, B = -6.4007 z 41 bodov.
+- Najdlhšie úseky, pásmo 0.5896 až 24.4685 d⁻¹. Zw 229-15 má A = -2.1422 ± 0.2963, B = -5.7823 z 41 bodov. 3C 273 má A = -0.8137 ± 0.1409, B = -6.3471 z 125 bodov. Odhad šumu TESS je 8.188e-08 d. Nad 3× odhadom je 23/125 bodov TESS použitých vo fite.
+- Rovnaká dĺžka, pásmo 0.5896 až 24.4685 d⁻¹. Zw 229-15 má A = -2.1349 ± 0.3486, B = -5.7904 z 40 bodov. 3C 273 má A = -0.7174 ± 0.2721, B = -6.4007 z 41 bodov. Odhad šumu TESS je 9.159e-08 d. Nad 3× odhadom je 7/41 bodov TESS použitých vo fite.
 
 ## S91 · TESScut AP
 
@@ -29,8 +29,10 @@ V sektore 91 sa dva súbory TESScut líšia kartami CHECKSUM a časovými koment
 
 Kontrola apertúry má koreláciu 0.9842. Kontrola alternatívnej oblasti pozadia má koreláciu 0.9915.
 
-- Najdlhšie úseky, pásmo 0.5896 až 24.4685 d⁻¹. Zw 229-15 má A = -2.1422, B = -5.7823 z 41 bodov. 3C 273 má A = -1.6223, B = -5.1053 z 159 bodov.
-- Rovnaká dĺžka, pásmo 0.5896 až 24.4685 d⁻¹. Zw 229-15 má A = -2.1422, B = -5.7823 z 41 bodov. 3C 273 má A = -1.6017, B = -4.9830 z 40 bodov.
+- Najdlhšie úseky, pásmo 0.5896 až 24.4685 d⁻¹. Zw 229-15 má A = -2.1422 ± 0.2963, B = -5.7823 z 41 bodov. 3C 273 má A = -1.6223 ± 0.1193, B = -5.1053 z 159 bodov. Odhad šumu TESS je 7.981e-08 d. Nad 3× odhadom je 65/159 bodov TESS použitých vo fite.
+- Rovnaká dĺžka, pásmo 0.5896 až 24.4685 d⁻¹. Zw 229-15 má A = -2.1422 ± 0.2963, B = -5.7823 z 41 bodov. 3C 273 má A = -1.6017 ± 0.2563, B = -4.9830 z 40 bodov. Odhad šumu TESS je 7.952e-08 d. Nad 3× odhadom je 19/40 bodov TESS použitých vo fite.
 
-Priamky majú tvar log₁₀ P = A log₁₀ f + B. Obe metódy najmenších štvorcov sa zhodujú s toleranciou 10⁻¹² pri každom koeficiente.
+Priamky majú tvar log₁₀ P = A log₁₀ f + B. Obe metódy najmenších štvorcov sa zhodujú s toleranciou 10⁻¹² pri každom koeficiente. ± je formálna štandardná chyba sklonu z regresie (SciPy linregress).
+
+Orientačný odhad bieleho šumu TESS je Δt krát výberový rozptyl rozdielov susedných meraní relatívneho toku. Pri nezávislých chybách to zodpovedá 2σ²Δt. Do rozdielov môžu vstúpiť aj rýchle zmeny jasnosti a prístrojové efekty.
 

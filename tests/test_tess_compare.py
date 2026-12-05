@@ -49,3 +49,23 @@ def test_log_fit_recovers_line_from_only_positive_bins_in_bounds():
     np.testing.assert_array_equal(fit.log_frequency, np.log10([1., 2., 8., 16.]))
     assert fit.slope == pytest.approx(-2.)
     assert fit.intercept == pytest.approx(1.)
+
+
+def test_comparison_reports_formal_slope_error_and_adjacent_noise():
+    from prepare_tess_comparison import compare_log_power
+
+    sample = SimpleNamespace(
+        frequencies=np.array([0., 1., 2., 4., 8.]),
+        power=np.array([0., 1., .63, .10, .02]),
+        input_signal=np.array([0., 1., -1., 2., 2.]),
+        resolution=1.,
+        nyquist=8.,
+        step_days=.01,
+    )
+    summary, (_, tess) = compare_log_power(sample, sample)
+    x, y = tess.log_frequency, tess.log_power
+    residuals = y - (tess.slope * x + tess.intercept)
+    expected_error = np.sqrt(np.sum(residuals**2) / ((len(x) - 2) * np.sum((x - x.mean())**2)))
+    assert summary["tess"]["slope_stderr"] == pytest.approx(expected_error)
+    assert summary["tess_noise"]["adjacent_psd"] == pytest.approx(13 / 300)
+    assert summary["tess_noise"]["points_above_3x"] == 2

@@ -132,9 +132,11 @@ foreach ($record in $tess.records) {
             throw "Incorrect log power band for S$($record.sector) ($mode). Run prepare_tess_comparison.py."
         }
         foreach ($line in @($fit.kepler, $fit.tess)) {
-            if ($line.points -lt 2 -or $null -eq $line.slope -or $null -eq $line.intercept -or
+            if ($line.points -lt 3 -or $null -eq $line.slope -or $null -eq $line.intercept -or
                 [double]::IsInfinity($line.slope) -or [double]::IsNaN($line.slope) -or
-                [double]::IsInfinity($line.intercept) -or [double]::IsNaN($line.intercept)) {
+                [double]::IsInfinity($line.intercept) -or [double]::IsNaN($line.intercept) -or
+                $null -eq $line.slope_stderr -or $line.slope_stderr -lt 0 -or
+                [double]::IsInfinity($line.slope_stderr) -or [double]::IsNaN($line.slope_stderr)) {
                 throw "Incorrect log power fit for S$($record.sector) ($mode)."
             }
         }

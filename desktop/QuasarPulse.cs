@@ -113,6 +113,7 @@ namespace QuasarPulse
     internal sealed class LogLine
     {
         public double slope { get; set; }
+        public double slope_stderr { get; set; }
     }
 
     internal static class Program
@@ -513,9 +514,14 @@ namespace QuasarPulse
         private static string DescribeLogFit(ComparisonLogFit fit)
         {
             return string.Format(
-                "V spoločnom pásme {0:F2}–{1:F2} d⁻¹ vychádza sklon A = {2:F2} pre Zw 229-15 a A = {3:F2} pre 3C 273.\n" +
-                "Priamky opisujú vybrané úseky s rôznou kadenciou. Rozptyl bodov zahŕňa aj merací šum.",
-                fit.minimum_frequency, fit.maximum_frequency, fit.kepler.slope, fit.tess.slope);
+                "Pásmo {0:F2}–{1:F2} d⁻¹. Zw 229-15 má {2} a 3C 273 má {3}.\n" +
+                "± je formálna štandardná chyba sklonu. Rozptyl bodov zahŕňa aj merací šum.",
+                fit.minimum_frequency, fit.maximum_frequency, FormatSlope(fit.kepler), FormatSlope(fit.tess));
+        }
+
+        private static string FormatSlope(LogLine line)
+        {
+            return string.Format("A = {0:F2} ± {1:F2}", line.slope, line.slope_stderr);
         }
 
         internal void VerifyViews()
@@ -564,8 +570,8 @@ namespace QuasarPulse
                     ComparisonLogFit fit = pair.log_fits[fitKey];
                     if (chart.Image == null || chart.Image.Width <= 0 ||
                         SelectedComparisonImage() != pair.images["log_" + fitKey] ||
-                        !conclusion.Text.Contains(fit.kepler.slope.ToString("F2")) ||
-                        !conclusion.Text.Contains(fit.tess.slope.ToString("F2")))
+                        !conclusion.Text.Contains(FormatSlope(fit.kepler)) ||
+                        !conclusion.Text.Contains(FormatSlope(fit.tess)))
                         throw new InvalidDataException("Graf s priamkami sa nezobrazuje pre " + pair + ".");
                 }
                 lightCurves.Checked = true;

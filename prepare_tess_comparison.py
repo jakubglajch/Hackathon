@@ -35,12 +35,22 @@ def compare_log_power(kepler: Spectrum, tess: Spectrum) -> tuple:
     fits = tuple(fit_log_power(spectrum, minimum, maximum) for spectrum in (kepler, tess))
     summary = {"minimum_frequency": minimum, "maximum_frequency": maximum}
     for label, fit in zip(("kepler", "tess"), fits, strict=True):
+        if fit.log_frequency.size < 3:
+            raise ValueError(f"{label}: štandardná chyba sklonu vyžaduje aspoň tri body.")
         independent = linregress(fit.log_frequency, fit.log_power)
         if not np.allclose((fit.slope, fit.intercept), (independent.slope, independent.intercept),
                            rtol=0, atol=1e-12):
             raise ValueError(f"{label}: regresné koeficienty sa líšia od SciPy.")
+        if not np.isfinite(independent.stderr):
+            raise ValueError(f"{label}: neplatná štandardná chyba sklonu.")
         summary[label] = {"slope": fit.slope, "intercept": fit.intercept,
-                          "points": len(fit.log_frequency)}
+                          "slope_stderr": float(independent.stderr), "points": len(fit.log_frequency)}
+    differences = np.diff(tess.input_signal)
+    adjacent_psd = float(tess.step_days * np.var(differences, ddof=1))
+    summary["tess_noise"] = {
+        "adjacent_psd": adjacent_psd,
+        "points_above_3x": int(np.count_nonzero(10 ** fits[1].log_power > 3 * adjacent_psd)),
+    }
     return summary, fits
 
 
@@ -196,14 +206,23 @@ def write_report(destination: Path, manifest: dict) -> None:
         for key, title in (("full", "Najdlhšie úseky"), ("matched", "Rovnaká dĺžka")):
             fit = row["log_fits"][key]
             kepler, tess = fit["kepler"], fit["tess"]
+            noise = fit["tess_noise"]
             rows.append(
                 f"- {title}, pásmo {fit['minimum_frequency']:.4f} až {fit['maximum_frequency']:.4f} d⁻¹. "
-                f"Zw 229-15 má A = {kepler['slope']:.4f}, B = {kepler['intercept']:.4f} z {kepler['points']} bodov. "
-                f"3C 273 má A = {tess['slope']:.4f}, B = {tess['intercept']:.4f} z {tess['points']} bodov."
+                f"Zw 229-15 má A = {kepler['slope']:.4f} ± {kepler['slope_stderr']:.4f}, "
+                f"B = {kepler['intercept']:.4f} z {kepler['points']} bodov. "
+                f"3C 273 má A = {tess['slope']:.4f} ± {tess['slope_stderr']:.4f}, "
+                f"B = {tess['intercept']:.4f} z {tess['points']} bodov. "
+                f"Odhad šumu TESS je {noise['adjacent_psd']:.3e} d. Nad 3× odhadom je "
+                f"{noise['points_above_3x']}/{tess['points']} bodov TESS použitých vo fite."
             )
         rows.append("")
     rows.extend(["Priamky majú tvar log₁₀ P = A log₁₀ f + B. Obe metódy najmenších štvorcov sa zhodujú "
-                 "s toleranciou 10⁻¹² pri každom koeficiente.", ""])
+                 "s toleranciou 10⁻¹² pri každom koeficiente. ± je formálna štandardná chyba sklonu z regresie "
+                 "(SciPy linregress).", "",
+                 "Orientačný odhad bieleho šumu TESS je Δt krát výberový rozptyl rozdielov susedných "
+                 "meraní relatívneho toku. Pri nezávislých chybách to zodpovedá 2σ²Δt. Do rozdielov môžu vstúpiť "
+                 "aj rýchle zmeny jasnosti a prístrojové efekty.", ""])
     destination.write_text("\n".join(rows) + "\n", encoding="utf-8")
 
 
