@@ -24,6 +24,13 @@ class PreparedCurve:
     mean_flux: float
 
 
+def contiguous_kepler_runs(time, cadence, cadence_minutes: float, tolerance: float) -> tuple:
+    time_steps = np.diff(time) * MINUTES_PER_DAY
+    adjacent = (np.diff(cadence) == 1) & (np.abs(time_steps / cadence_minutes - 1) <= tolerance)
+    boundaries = np.r_[0, np.flatnonzero(~adjacent) + 1, len(time)]
+    return tuple(slice(int(start), int(stop)) for start, stop in zip(boundaries[:-1], boundaries[1:], strict=True))
+
+
 def prepare_curve(path: Path, cadence_minutes: float, settings: dict) -> PreparedCurve:
     """Keep finite, good-quality SAP rows and center x = F / mean(F) − 1."""
     with fits.open(path, memmap=False) as hdus:
@@ -43,13 +50,8 @@ def prepare_curve(path: Path, cadence_minutes: float, settings: dict) -> Prepare
         raise ValueError(f"{path.name}: priemer toku SAP sa nedá použiť pri normalizácii.")
     relative = flux / mean_flux - 1
     relative -= relative.mean()
-    time_steps = np.diff(time) * MINUTES_PER_DAY
-    allowed = settings["cadence_relative_tolerance"]
-    adjacent = (np.diff(valid_cadences) == 1) & (np.abs(time_steps / cadence_minutes - 1) <= allowed)
-    boundaries = np.r_[0, np.flatnonzero(~adjacent) + 1, len(time)]
-    # argmax keeps the earliest run when several have the same maximum length.
-    longest = int(np.diff(boundaries).argmax())
-    segment = slice(int(boundaries[longest]), int(boundaries[longest + 1]))
+    runs = contiguous_kepler_runs(time, valid_cadences, cadence_minutes, settings["cadence_relative_tolerance"])
+    segment = max(runs, key=lambda run: run.stop - run.start)
     if segment.stop - segment.start < 2:
         raise ValueError(f"{path.name}: nenašiel sa súvislý úsek aspoň s dvoma bodmi.")
     return PreparedCurve(

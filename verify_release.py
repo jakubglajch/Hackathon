@@ -15,7 +15,7 @@ from src.agn.data import check_archive_bytes, checksum, inventory
 from src.agn.fourier import analyze, verify_coefficients
 from src.agn.verify import check_sha256, inspect
 from src.agn.workspace import PRIMARY, Workspace
-from verify_stage3 import result_record
+from verify_stage3 import matches_archived_result, result_record
 
 ROOT = Path(__file__).resolve().parent
 
@@ -102,7 +102,7 @@ def audit_once(settings: dict, products: list[dict], archive_state: dict,
             stored = transforms[(quarter, hann)]
             graph = data / "fourier" / stored["graph_name"]
             actual = result_record(graph, spectrum, metrics, hann)
-            if stored["fits_sha256"] != digest or any(stored[key] != value for key, value in actual.items()):
+            if stored["fits_sha256"] != digest or not matches_archived_result(stored, actual):
                 raise ValueError(f"{product}: spektrum či graf sa nezhoduje s opakovaným výpočtom.")
             maximum["dft"] = max(maximum["dft"], metrics.max_dft_error)
             maximum["scipy_fft"] = max(maximum["scipy_fft"], metrics.max_scipy_error)
@@ -145,7 +145,7 @@ def audit_release(settings: dict | None = None, workspace: Workspace = PRIMARY) 
         print(f"PASS {index}/{passes}: {audit['files']} FITS, {audit['spectra']} FFT", flush=True)
     evidence = {"passes": passes, "archive_checked_at_utc": archive["checked_at_utc"],
                 **baseline, "assets": assets}
-    (data / "release-audit.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+    (data / "release-audit.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

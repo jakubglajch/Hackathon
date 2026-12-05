@@ -75,3 +75,47 @@ $$
 **Intuícia.** Zw 229-15 je Seyfertova galaxia typu 1 a 3C 273 je kvazar. Oba objekty majú aktívne galaktické jadro. Uvedená hranica je historické kritérium svietivosti pre optický výber kvazarov. Výpočet spektra používa nameraný tok zo svetelných kriviek.
 
 **Kód.** `data/targets.csv` uvádza klasifikáciu a jej zdroje. Absolútne $M_B$ pre Zw 229-15 je označené „NEOVERENÉ“. Historické kritérium pochádza zo Schmidt a Green (1983), The Astrophysical Journal, 269, 352, DOI 10.1086/161048.
+
+## 7. Bartlettovo priemerovanie
+
+$$
+\overline{P}_k=\frac{1}{M}\sum_{j=1}^{M}P_{j,k},\qquad \mathrm{SE}_k=\frac{s_k}{\sqrt{M}}
+$$
+
+**Symboly a jednotky.** M je počet úsekov, sₖ smerodajná odchýlka výkonov a SEₖ štandardná chyba priemeru v jednotkách PSD.
+
+**Intuícia.** Z každej súvislej časti meraní odrežeme rovnako dlhé, neprekrývajúce sa úseky. Pre každý vypočítame výkonové spektrum. Potom spriemerujeme výkon v rovnakom frekvenčnom koši. Jeden úsek môže dať veľmi nepravidelný graf. Pri nezávislých úsekoch štandardná chyba priemeru klesá približne ako 1/√M.
+
+**V našich dátach.** Každý úsek má približne jeden deň. Tým sa určuje rozlíšenie asi 1 d⁻¹ aj po spriemerovaní. V aplikácii počítame spektrá bez váhovania okrajov úseku a používame menovateľ N²Δf.
+
+**Kód.** `prepare_averaged_psd.py`, funkcia `dataset_result`.
+
+## 8. Mocninový zákon a biely šum
+
+$$
+P(f)=N f^A+C,\qquad \sigma_{\log_{10} P}\simeq\frac{0.434}{\sqrt{M}}
+$$
+
+**Symboly a jednotky.** C je hladina šumu v (rel. tok)² · d. A je bezrozmerný sklon a f je frekvencia v d⁻¹.
+
+**Intuícia.** Zložka N·fᴬ opisuje, ako výkon klesá s frekvenciou. Konštanta C opisuje vodorovnú hladinu bieleho šumu. Keď sa obe zložky prekrývajú, jedna priamka môže dať príliš plochý sklon. Fitujeme logaritmus súčtu oboch zložiek, s parametrami log₁₀ N, A a log₁₀ C. Tu N označuje mierku výkonu modelu.
+
+**Váhy.** Pri nezávislých periodogramoch je relatívna chyba priemeru približne 1/√M. Po prechode na dekadický logaritmus dostaneme 1/ln(10) ≈ 0,434 ako násobok. Váha rezídua je pre daný dataset rovnaká v každom koši. Ide o aproximáciu. Porov. Papadakis a Lawrence, MNRAS 261 (1993), DOI 10.1093/mnras/261.3.612, a Vaughan, A&A 431 (2005), arXiv:astro-ph/0412697.
+
+**Kontrola šumu.** Pri bielom nezávislom šume platí C ≈ Δt · var(rozdielov susedných vzoriek). Odhadujeme ju iba z rozdielov vnútri použitých úsekov. Mierka šumu z rozdielov môže zahŕňať aj rýchlu variabilitu.
+
+**Kód.** `src/agn/averaged_psd.py`, funkcia `fit_noise_model`.
+
+## 9. Bootstrap a neistota sklonu
+
+$$
+\sigma_{\mathrm{spol}}=\sqrt{\sigma_{\mathrm{K}}^2+\sigma_{\mathrm{T}}^2}
+$$
+
+**Symboly a jednotky.** σK a σT sú smerodajné odchýlky bootstrapových sklonov Keplera a TESS.
+
+**Intuícia.** Náhodne vyberieme M celých už odmeraných úsekov s opakovaním a znovu spriemerujeme spektrá. Zakaždým vypočítame sklon. Túto kontrolu zopakujeme 1 000-krát s pevným seedom 6932990, z ktorého odvodíme seed pre každý dataset a okno.
+
+**Čítanie výsledkov.** Uvádzame medián, 16. až 84. percentil a výberovú smerodajnú odchýlku sklonov. Rozdiel mediánov delíme kombinovanou odchýlkou pri predpoklade nezávislých odhadov Keplera a TESS. Tento pomer je opisný. Blízke úseky môžu byť korelované a prístrojové efekty sa doň nepremietajú.
+
+**Kód.** `src/agn/averaged_psd.py`, funkcia `bootstrap_slopes`.

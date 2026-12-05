@@ -5,6 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
@@ -69,6 +70,31 @@ namespace QuasarPulse
     {
         public int passes { get; set; }
         public ComparisonRecord[] records { get; set; }
+        public AveragedComparison averaged { get; set; }
+    }
+
+    internal sealed class AveragedComparison
+    {
+        public int passes { get; set; }
+        public AveragedWindow rectangular { get; set; }
+    }
+
+    internal sealed class AveragedWindow
+    {
+        public Dictionary<string, ChartAsset> images { get; set; }
+        public Dictionary<string, AveragedDataset> datasets { get; set; }
+        public Dictionary<string, AveragedContrast> contrasts { get; set; }
+    }
+
+    internal sealed class AveragedDataset
+    {
+        public int m { get; set; }
+    }
+
+    internal sealed class AveragedContrast
+    {
+        public double? separation_sigma { get; set; }
+        public bool interpretable { get; set; }
     }
 
     internal sealed class ChartAsset
@@ -120,6 +146,9 @@ namespace QuasarPulse
     {
         internal const string Title = "Fourierova analýza optickej variability Zw 229-15 (Kepler) a 3C 273 (TESS)";
 
+        [DllImport("user32.dll")]
+        private static extern bool IsProcessDPIAware();
+
         [STAThread]
         private static int Main(string[] args)
         {
@@ -127,6 +156,8 @@ namespace QuasarPulse
             try
             {
                 CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("sk-SK");
+                if (testing && !IsProcessDPIAware())
+                    throw new InvalidDataException("Windows nenačítal nastavenie škálovania DPI.");
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 Audit audit = ReadJson<Audit>("provenance.json");
@@ -181,10 +212,11 @@ namespace QuasarPulse
 
         private readonly ComboBox quarters = new ComboBox();
         private readonly ComboBox sharedQuarters = new ComboBox();
+        private readonly ComboBox comparisonMode = new ComboBox();
         private readonly CheckBox matchedTime = new CheckBox { Text = "Rovnaká dĺžka T", AutoSize = true, Checked = true };
         private readonly CheckBox logPower = new CheckBox { Text = "log P / log f", AccessibleName = "Graf log výkonu proti log frekvencii" };
         private readonly CheckBox lightCurves = new CheckBox { Text = "Svetelné krivky", AutoSize = true };
-        private readonly PictureBox chart = new PictureBox();
+        private readonly PictureBox chart = new SharpPicture();
         private readonly Label caption = new Label();
         private readonly Label comparisonConclusion = new Label {
             Name = "comparisonConclusion", AutoSize = true, Dock = DockStyle.Fill,
@@ -200,16 +232,27 @@ namespace QuasarPulse
         private readonly StudioButton fftTab = new StudioButton("Fourierova analýza", 145);
         private readonly StudioButton mathTab = new StudioButton("Matematika", 103);
         private readonly StudioButton compareTab = new StudioButton("Porovnanie", 132);
+        private readonly StudioButton fullScreenButton = new StudioButton("Celá obrazovka", 146);
         private readonly Dictionary<int, Segment> segments;
         private readonly Dictionary<int, Transform> realSpectra;
         private readonly string targetCaption;
         private readonly Comparison comparison;
         private readonly MathematicsPanel mathematics;
-        private readonly RowStyle optionsHeight = new RowStyle(SizeType.Absolute, 42);
-        private readonly RowStyle statusHeight = new RowStyle(SizeType.Absolute, 29);
+        private const float HeaderHeight = 61;
+        private const float OptionsHeight = 42;
+        private const float StatusHeight = 29;
+        private readonly RowStyle headerHeight = new RowStyle(SizeType.Absolute, HeaderHeight);
+        private readonly RowStyle optionsHeight = new RowStyle(SizeType.Absolute, OptionsHeight);
+        private readonly RowStyle statusHeight = new RowStyle(SizeType.Absolute, StatusHeight);
         private View view;
+        private bool fullScreen;
+        private Rectangle windowedBounds;
+        private Size windowedMinimumSize;
+        private FormBorderStyle windowedBorder;
+        private FormWindowState windowedState;
 
         private Product SelectedProduct { get { return (Product)quarters.SelectedItem; } }
+        private bool UseAveraged { get { return comparisonMode.SelectedIndex == 0; } }
 
         internal MainWindow(Audit audit, Segment[] prepared, Transform[] real, ReleaseEvidence evidence,
                             Mathematics math, Comparison comparisonData)
@@ -220,13 +263,16 @@ namespace QuasarPulse
             if (evidence.passes < 10 || evidence.files != audit.products.Length
                 || evidence.fresh_archive_matches != evidence.files)
                 throw new InvalidDataException("Vydanie nemá úplné overenie dát MAST.");
-            if (comparison.passes < 10 || comparison.records.Length == 0)
+            if (comparison.passes < 10 || comparison.records.Length == 0 ||
+                comparison.averaged == null || comparison.averaged.passes < 10)
                 throw new InvalidDataException("Porovnanie nemá úplné overenie oboch cieľov.");
             targetCaption = audit.target.name + "  ·  KIC " + audit.target.kic + "  ·  Kepler / MAST";
+            SuspendLayout();
             Text = Program.Title;
             StartPosition = FormStartPosition.CenterScreen;
             Size = new Size(1180, 790);
             MinimumSize = new Size(870, 545);
+            AutoScaleDimensions = new SizeF(96f, 96f);
             AutoScaleMode = AutoScaleMode.Dpi;
             Font = new Font("Segoe UI", 10);
             ForeColor = Ink;
@@ -237,7 +283,7 @@ namespace QuasarPulse
                 Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 7, Padding = new Padding(23, 12, 23, 8)
             };
             layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 61));
+            layout.RowStyles.Add(headerHeight);
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
             layout.RowStyles.Add(optionsHeight);
             layout.RowStyles.Add(statusHeight);
@@ -254,12 +300,17 @@ namespace QuasarPulse
             };
             SetSelector(quarters, 119, "Štvrťrok Kepler");
             SetSelector(sharedQuarters, 119, "Sektor TESS");
+            SetSelector(comparisonMode, 204, "Režim spektra");
+            comparisonMode.Items.AddRange(new[] { "Spriemerované spektrá", "Jeden úsek" });
+            comparisonMode.SelectedIndex = 0;
             foreach (CheckBox toggle in new[] { matchedTime, logPower, lightCurves })
             {
                 toggle.Font = Font;
                 StudioTheme.StyleToggle(toggle);
             }
-            filters.Controls.AddRange(new Control[] { quarters, sharedQuarters, matchedTime, logPower, lightCurves });
+            filters.Controls.AddRange(new Control[] {
+                quarters, sharedQuarters, comparisonMode, matchedTime, logPower, lightCurves
+            });
             layout.Controls.Add(filters, 0, 2);
             status.Margin = new Padding(2, 0, 0, 0);
             layout.Controls.Add(status, 0, 3);
@@ -285,7 +336,7 @@ namespace QuasarPulse
             caption.ForeColor = Muted;
             caption.AutoEllipsis = true;
             caption.Margin = new Padding(2, 0, 0, 0);
-            layout.Controls.Add(caption, 0, 6);
+            layout.Controls.Add(CreateFooter(), 0, 6);
 
             curveTab.Click += delegate { SwitchView(View.Prepared); };
             rawTab.Click += delegate { SwitchView(View.Raw); };
@@ -294,6 +345,7 @@ namespace QuasarPulse
             compareTab.Click += delegate { SwitchView(View.Comparison); };
             quarters.SelectedIndexChanged += delegate { UpdateProduct(); };
             sharedQuarters.SelectedIndexChanged += delegate { if (view == View.Comparison) UpdateProduct(); };
+            comparisonMode.SelectedIndexChanged += delegate { UpdateProduct(); };
             matchedTime.CheckedChanged += delegate { UpdateProduct(); };
             logPower.CheckedChanged += delegate { UpdateProduct(); };
             lightCurves.CheckedChanged += delegate { UpdateProduct(); };
@@ -304,6 +356,7 @@ namespace QuasarPulse
             sharedQuarters.SelectedIndex = 0;
             quarters.SelectedIndex = 0;
             SwitchView(View.Comparison);
+            ResumeLayout(true);
             Shown += delegate {
                 Rectangle workArea = Screen.FromControl(this).WorkingArea;
                 Size = new Size(Math.Min(Width, workArea.Width), Math.Min(Height, workArea.Height));
@@ -333,6 +386,7 @@ namespace QuasarPulse
             StudioButton[] tabs = { compareTab, fftTab, curveTab, rawTab, mathTab };
             var navigation = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 1,
                 ColumnCount = tabs.Length, Margin = new Padding(0, 4, 0, 3) };
+            navigation.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
             for (int index = 0; index < tabs.Length; index++)
             {
                 navigation.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / tabs.Length));
@@ -340,6 +394,62 @@ namespace QuasarPulse
                 navigation.Controls.Add(tabs[index], index, 0);
             }
             return navigation;
+        }
+
+        private Control CreateFooter()
+        {
+            var footer = new TableLayoutPanel {
+                Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Margin = Padding.Empty
+            };
+            footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+            footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 146f));
+            footer.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+            footer.Controls.Add(caption, 0, 0);
+            fullScreenButton.Dock = DockStyle.Fill;
+            fullScreenButton.Margin = new Padding(6, 2, 0, 0);
+            fullScreenButton.AccessibleName = "Celá obrazovka (F11)";
+            fullScreenButton.Click += delegate { SetFullScreen(!fullScreen); };
+            footer.Controls.Add(fullScreenButton, 1, 0);
+            return footer;
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.F11 || (keyData == Keys.Escape && fullScreen))
+            {
+                SetFullScreen(!fullScreen);
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        private void SetFullScreen(bool enabled)
+        {
+            SuspendLayout();
+            if (enabled)
+            {
+                Rectangle monitor = Screen.FromControl(this).Bounds;
+                windowedState = WindowState;
+                windowedBounds = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
+                windowedBorder = FormBorderStyle;
+                windowedMinimumSize = MinimumSize;
+                WindowState = FormWindowState.Normal;
+                MinimumSize = Size.Empty;
+                FormBorderStyle = FormBorderStyle.None;
+                Bounds = monitor;
+            }
+            else
+            {
+                FormBorderStyle = windowedBorder;
+                MinimumSize = windowedMinimumSize;
+                Bounds = windowedBounds;
+                WindowState = windowedState;
+            }
+            fullScreen = enabled;
+            fullScreenButton.Text = enabled ? "Späť do okna" : "Celá obrazovka";
+            fullScreenButton.AccessibleName = enabled ? "Späť do okna (Esc)" : "Celá obrazovka (F11)";
+            fullScreenButton.Active = enabled;
+            ResumeLayout(true);
         }
 
         private static void SetSelector(ComboBox selector, int width, string label)
@@ -368,11 +478,11 @@ namespace QuasarPulse
                 : view == View.Mathematics ? "Vzorce a interpretácia Fourierovej analýzy" : targetCaption;
             chart.Visible = view != View.Mathematics;
             mathematics.Visible = view == View.Mathematics;
-            optionsHeight.Height = view == View.Mathematics ? 0 : 42;
-            statusHeight.Height = view == View.Mathematics ? 0 : 29;
+            float scale = headerHeight.Height / HeaderHeight;
+            optionsHeight.Height = view == View.Mathematics ? 0 : OptionsHeight * scale;
+            statusHeight.Height = view == View.Mathematics ? 0 : StatusHeight * scale;
             quarters.Visible = view != View.Mathematics && view != View.Comparison;
             sharedQuarters.Visible = view == View.Comparison;
-            matchedTime.Visible = logPower.Visible = lightCurves.Visible = view == View.Comparison;
             Highlight(curveTab, view == View.Prepared);
             Highlight(rawTab, view == View.Raw);
             Highlight(fftTab, view == View.Fourier);
@@ -402,8 +512,29 @@ namespace QuasarPulse
 
         private ChartAsset SelectedComparisonImage()
         {
+            if (UseAveraged)
+                return comparison.averaged.rectangular.images["s" + SelectedComparison().sector];
             string duration = matchedTime.Checked ? "matched" : "full";
             return SelectedComparison().images[lightCurves.Checked ? "curve" : logPower.Checked ? "log_" + duration : duration];
+        }
+
+        private void UpdateAveraged(ComparisonRecord pair)
+        {
+            string key = "s" + pair.sector;
+            AveragedWindow window = comparison.averaged.rectangular;
+            LoadChart(ChartName(SelectedProduct), "Spriemerované spektrá s vyznačenou hladinou šumu");
+            status.Text = string.Format("Kepler: {0} úsekov  ·  TESS S{1}: {2} úsekov",
+                window.datasets["kepler"].m, pair.sector, window.datasets[key].m);
+            comparisonConclusion.Text = DescribeAveragedComparison(window.contrasts[key]);
+            caption.Text = "Úseky po približne jednom dni  ·  Prerušované čiary ukazujú hladinu šumu.";
+        }
+
+        private static string DescribeAveragedComparison(AveragedContrast contrast)
+        {
+            if (!contrast.interpretable || !contrast.separation_sigma.HasValue)
+                return "Neistota sklonu je príliš veľká na spoľahlivé porovnanie.";
+            return string.Format("Rozdiel sklonov zodpovedá približne {0:F1}-násobku jeho neistoty.",
+                contrast.separation_sigma.Value);
         }
 
         private void LoadChart(string name, string accessibleName)
@@ -433,13 +564,21 @@ namespace QuasarPulse
             if (SelectedProduct == null)
                 return;
             Product item = SelectedProduct;
-            bool showConclusion = view == View.Comparison && !lightCurves.Checked;
+            bool isComparison = view == View.Comparison;
+            comparisonMode.Visible = isComparison;
+            matchedTime.Visible = logPower.Visible = lightCurves.Visible = isComparison && !UseAveraged;
+            bool showConclusion = isComparison && (UseAveraged || !lightCurves.Checked);
             comparisonConclusion.Visible = showConclusion;
             if (!showConclusion)
                 comparisonConclusion.Text = string.Empty;
             if (view == View.Comparison)
             {
                 ComparisonRecord pair = SelectedComparison();
+                if (UseAveraged)
+                {
+                    UpdateAveraged(pair);
+                    return;
+                }
                 matchedTime.Enabled = logPower.Enabled = !lightCurves.Checked;
                 LoadChart(ChartName(item), lightCurves.Checked ? "Svetelné krivky oboch objektov" : logPower.Checked ?
                           "Logaritmus výkonovej hustoty a frekvencie s priamkami najmenších štvorcov" :
@@ -526,6 +665,10 @@ namespace QuasarPulse
 
         internal void VerifyViews()
         {
+            if (!UseAveraged || chart.Image == null ||
+                SelectedComparisonImage() != comparison.averaged.rectangular.images["s46"])
+                throw new InvalidDataException("Aplikácia neotvorila predvolené spriemerované spektrá S46.");
+            VerifyFullScreen();
             for (int index = 0; index < quarters.Items.Count; index++)
             {
                 quarters.SelectedIndex = index;
@@ -550,6 +693,16 @@ namespace QuasarPulse
             for (int index = 0; index < sharedQuarters.Items.Count; index++)
             {
                 sharedQuarters.SelectedIndex = index;
+                comparisonMode.SelectedIndex = 0;
+                ComparisonRecord selected = SelectedComparison();
+                string key = "s" + selected.sector;
+                AveragedWindow spectra = comparison.averaged.rectangular;
+                if (chart.Image == null || chart.Image.Width <= 0 ||
+                    SelectedComparisonImage() != spectra.images[key] ||
+                    !status.Text.Contains("S" + selected.sector + ": " + spectra.datasets[key].m) ||
+                    conclusion.Text != DescribeAveragedComparison(spectra.contrasts[key]))
+                    throw new InvalidDataException("Spriemerované spektrum sa nezobrazuje pre " + selected + ".");
+                comparisonMode.SelectedIndex = 1;
                 foreach (bool matched in new[] { false, true })
                 {
                     lightCurves.Checked = false;
@@ -579,6 +732,22 @@ namespace QuasarPulse
                     conclusion.Text.Length != 0)
                     throw new InvalidDataException("Chýbajú svetelné krivky.");
             }
+        }
+
+        private void VerifyFullScreen()
+        {
+            Message enter = Message.Create(Handle, 0x0100, (IntPtr)Keys.F11, IntPtr.Zero);
+            Rectangle previous = Bounds;
+            Rectangle monitor = Screen.FromControl(this).Bounds;
+            FormBorderStyle border = FormBorderStyle;
+            if (!ProcessCmdKey(ref enter, Keys.F11) || Bounds != monitor || FormBorderStyle != FormBorderStyle.None)
+                throw new InvalidDataException("F11 neotvoril Studio na celú obrazovku.");
+
+            Message escape = Message.Create(Handle, 0x0100, (IntPtr)Keys.Escape, IntPtr.Zero);
+            if (!ProcessCmdKey(ref escape, Keys.Escape) || Bounds != previous || FormBorderStyle != border)
+                throw new InvalidDataException("Esc neobnovil pôvodnú veľkosť okna.");
+            if (!UseAveraged || SelectedComparisonImage() != comparison.averaged.rectangular.images["s46"])
+                throw new InvalidDataException("Po návrate z celej obrazovky sa zmenil režim porovnania.");
         }
 
         private void VerifyTransform(string expected)

@@ -3,6 +3,7 @@
 from dataclasses import asdict
 from hashlib import sha256
 import json
+from math import isclose
 from pathlib import Path
 
 import numpy as np
@@ -36,6 +37,14 @@ def result_record(path: Path, spectrum: Spectrum, metrics: CoefficientMetrics, h
         "resolution": spectrum.resolution,
         **asdict(metrics),
     }
+
+
+def matches_archived_result(stored: dict, actual: dict) -> bool:
+    # SciPy's independent FFT can differ at roundoff across runtimes. The SHA-256
+    # of the published spectral arrays and all other record fields remain exact.
+    return all(isclose(stored[key], value, rel_tol=0.0, abs_tol=1e-14)
+               if key == "max_scipy_error" else stored[key] == value
+               for key, value in actual.items())
 
 
 def compute_real(config: dict, workspace: Workspace = PRIMARY) -> None:
@@ -96,7 +105,7 @@ def compute_real(config: dict, workspace: Workspace = PRIMARY) -> None:
             "product": info["product"], "fits_sha256": digest,
         })
     (directory / "fourier.json").write_text(json.dumps(records, indent=2, ensure_ascii=False) + "\n",
-                                           encoding="utf-8")
+                                           encoding="utf-8", newline="\n")
     update_report(report, records, workspace.report)
     print(f"Kepler OK ({len(products)} FITS, {len(records)} FFT)")
 
@@ -122,7 +131,7 @@ def update_report(report: str, records: list[dict], destination: Path) -> None:
            " sú určené na kontrolu meraní. Nezávislé overenie Fourierovho výpočtu patrí do etapy 3.")
     new = ("Pôvod, identita, obsah a opakovateľnosť meraní prešli auditom. Kontrola 5 uvádza"
            " najväčšie chyby z výpočtov priamo na reálnych meraniach bez okna a s Hannovým oknom.")
-    destination.write_text(("\n".join(lines) + "\n").replace(old, new), encoding="utf-8")
+    destination.write_text(("\n".join(lines) + "\n").replace(old, new), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

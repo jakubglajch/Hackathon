@@ -32,7 +32,7 @@ namespace QuasarPulse
         };
         private readonly Label heading = new Label { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft,
             ForeColor = StudioTheme.Ink, AutoEllipsis = true };
-        private readonly PictureBox formula = new PictureBox {
+        private readonly PictureBox formula = new SharpPicture {
             Dock = DockStyle.Fill, SizeMode = PictureBoxSizeMode.Zoom,
             BackColor = MainWindow.Background
         };
@@ -50,8 +50,10 @@ namespace QuasarPulse
                 RowCount = 1, Padding = new Padding(12) };
             split.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 231));
             split.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            split.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
             topics.Margin = new Padding(0, 0, 10, 0);
             topics.ItemHeight = 51;
+            topics.HandleCreated += delegate { topics.ItemHeight = StudioTheme.ScalePixels(51); };
             topics.DrawItem += DrawTopic;
             split.Controls.Add(topics, 0, 0);
 

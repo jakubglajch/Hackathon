@@ -17,7 +17,7 @@ from src.agn.verify import check_sha256
 from src.agn.workspace import PRIMARY, Workspace
 from verify_release import audit_release, read
 from verify_stage1 import audit
-from verify_stage3 import compute_real, result_record
+from verify_stage3 import compute_real, matches_archived_result, result_record
 
 
 @dataclass(frozen=True)
@@ -88,7 +88,7 @@ def load_columns(config: dict, workspace: Workspace) -> TargetCurves:
             verify = validate if legacy else verify_coefficients
             metrics = verify(spectrum, config["fourier"])
             actual = result_record(data / "fourier" / expected["graph_name"], spectrum, metrics, hann)
-            if expected["fits_sha256"] != digest or any(expected[k] != v for k, v in actual.items()):
+            if expected["fits_sha256"] != digest or not matches_archived_result(expected, actual):
                 raise ValueError(f"{path.name}: spektrum sa líši od overeného výstupu.")
             spectra[hann] = spectrum
         curves[quarter] = Column(product, segment, curve, spectra)

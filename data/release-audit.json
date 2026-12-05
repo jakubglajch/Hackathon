@@ -8,7 +8,7 @@
     "dft": 3.261650242002728e-15,
     "scipy_fft": 1.6667795129466247e-16
   },
-  "output_sha256": "828bd944b39080c2ffe83b4e422f2e50907abd85d891fe4fcc1b4ebbb5a9b1a1",
+  "output_sha256": "5b22c524aeb0d34a0074aba77c665fbdf9e32cad648e0a64cddd4a2dd792341f",
   "assets": [
     {
       "path": "data/audit/Q04_SAP.png",
@@ -215,8 +215,20 @@
       "sha256": "63496bd721b23d69dac593f28a38288f4fe8434932b72ec70d2245da54ad5a9c"
     },
     {
+      "path": "data/mathematics/equations_07.png",
+      "sha256": "ca474367851c4dfd31e1ea7c25f418de442e8415915db5ceca4e912be777829c"
+    },
+    {
+      "path": "data/mathematics/equations_08.png",
+      "sha256": "9bebcf0c4286c0b693e76b3aa486f276c5e06733bb164861fb70064130a576c1"
+    },
+    {
+      "path": "data/mathematics/equations_09.png",
+      "sha256": "e38ebc531334c22b0e7dccdc91bd4776e9e34a9cf9c0030f7683025ee56865b3"
+    },
+    {
       "path": "data/mathematics/mathematics.json",
-      "sha256": "c8fe5c436f88d4b917c9b3b62d207e9aac32132e96577c4e89dfd026c4162af1"
+      "sha256": "8edb19b440a2803268a9490a7fe72d0e2f1610c0b73a86989a42b3b9d0f55952"
     },
     {
       "path": "data/prepared/Q04_prepared.csv",
@@ -344,7 +356,7 @@
     },
     {
       "path": "MATH.md",
-      "sha256": "f1037f32499d15b251913923ff0192eee491bb3bcf89ce1c085692c97fda962a"
+      "sha256": "d5200b7f469ad1eb6ef1778d5d07aa0c9d5f03b13659a727bd18bd716237da85"
     },
     {
       "path": "VERIFICATION.md",

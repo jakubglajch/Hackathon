@@ -10,7 +10,7 @@ V projekte `HackathonKvazar` dvojklikom spusti **Zw 229-15 a 3C 273 - Studio.exe
 
 ## Prezentácia
 
-[Fourierova analýza optickej variability (PPTX, 11 snímok)](docs/Fourierova-analyza-optickej-variability.pptx): prečo porovnávame Zw 229-15 a 3C 273, dáta z MAST, výber súvislých úsekov, FFT, porovnanie v spoločnom frekvenčnom pásme, grafy log P / log f a záver.
+[Fourierova analýza optickej variability (PPTX, 11 snímok)](docs/Fourierova-analyza-optickej-variability.pptx): prečo porovnávame Zw 229-15 a 3C 273, dáta z MAST, súvislé úseky, FFT, spriemerované spektrá (Bartlett) s modelom N·fᴬ + C, bootstrap neistoty sklonov a porovnanie s literatúrou.
 
 ## Dáta
 
@@ -19,6 +19,19 @@ MAST identifikuje 3C 273 ako TIC 377297839 a TESScut uvádza sektory 46 a 91. Pr
 Z oboch sektorov sa vyraďujú neplatný tok alebo čas, nenulové príznaky kvality a pol dňa na oboch okrajoch pozorovacích blokov, ktoré oddeľuje výrazná medzera. V S91 sa podľa priestorového pozadia vyradia aj zasiahnuté snímky. Všetky zostávajúce medzery rozdeľujú FFT intervaly. Krivky sa normalizujú relatívnym tokom a pred FFT sa odčíta priemer daného úseku. Jeden kôš výkonu sa delí jeho šírkou Δf. Tým vznikne rovnaká jednotka výkonovej hustoty aj pre odlišné frekvenčné mriežky.
 
 `data/targets.csv` má identifikátory, súradnice, červené posuny a dostupné údaje (M_B) so zdrojmi. `data/tess-3c273/VERIFICATION.md` a `comparison.json` uvádzajú dôkazy o meraniach, desať opakovaných auditov a výpočty pre obidva sektory. Zhodná dĺžka zlepšuje zhodu frekvenčného rozlíšenia. Kepler a TESS merali v odlišných pásmach a epochách a údaje slúžia na opis pozorovanej variability dvoch objektov.
+
+Predvolený režim **Spriemerované spektrá** používa všetky úplné, približne jednodňové úseky. Porovnanie vyberá sektor S46 alebo S91 a zobrazuje model s bielym šumom a bootstrapový interval sklonu. Voľba **Jeden úsek** sprístupní pôvodné porovnanie s rovnakou dĺžkou T alebo s najdlhšími úsekmi.
+
+Zostavenie z lokálnych FITS a opakovanie výpočtu spriemerovaných spektier:
+
+```powershell
+python prepare_averaged_psd.py --hann --output averaged-audit.json
+python publish_averaged_psd.py averaged-audit.json
+python -m pytest
+& .\desktop\Build-Windows.ps1
+```
+
+`prepare_averaged_psd.py` overí vstupný audit MAST a zopakuje výber úsekov, výpočet FFT, kontrolu Parsevala a bootstrap desaťkrát. `publish_averaged_psd.py` obnoví grafy, záznam `averaged` a tabuľku úsekov. Po zmene `MATH.md` sa záložka Matematika generuje príkazmi `python prepare_stage4.py` a `python verify_release.py`.
 
 ## Prepočet
 

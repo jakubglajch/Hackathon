@@ -26,6 +26,7 @@ class TessCurve:
     processing: str
     release: int
     diagnostics: dict
+    runs: tuple[np.ndarray, ...]
 
 
 def read_json(path: Path):
@@ -206,7 +207,7 @@ def read_sector(data: Path, settings: dict, sector: int) -> TessCurve:
     relative = np.full(len(time), np.nan)
     relative[kept] = flux[kept] / np.mean(flux[kept]) - 1
     return TessCurve(time, flux, relative, quality, kept, selected, float(np.median(np.diff(time[selected]))),
-                     offset, processing, release, diagnostics)
+                     offset, processing, release, diagnostics, tuple(runs))
 
 
 def match_duration(kepler_count: int, kepler_step: float,

@@ -13,8 +13,9 @@ $reportLines = Get-Content -Encoding UTF8 -LiteralPath $report
 $segmentsPath = Join-Path $root 'data/prepared/segments.json'
 $segments = Get-Content -Raw -Encoding UTF8 -LiteralPath $segmentsPath | ConvertFrom-Json
 $fourierPath = Join-Path $root 'data/fourier/fourier.json'
-$fourier = @(Get-Content -Raw -Encoding UTF8 -LiteralPath $fourierPath |
-    ConvertFrom-Json | Where-Object { $_.hann -eq $false })
+# Parentheses unroll the JSON array, so Windows PowerShell 5.1 filters item by item like PowerShell 7.
+$fourier = @((Get-Content -Raw -Encoding UTF8 -LiteralPath $fourierPath | ConvertFrom-Json) |
+    Where-Object { $_.hann -eq $false })
 $releasePath = Join-Path $root 'data/release-audit.json'
 $release = Get-Content -Raw -Encoding UTF8 -LiteralPath $releasePath | ConvertFrom-Json
 $mathPath = Join-Path $root 'data/mathematics/mathematics.json'
@@ -145,18 +146,65 @@ foreach ($record in $tess.records) {
         $resources += Get-GraphResource $record.images.$key $tessRoot 'Pair_'
     }
 }
-$resources += "/resource:$tessPath,comparison.json"
+function Test-FiniteNumber($value) {
+    $null -ne $value -and -not [double]::IsInfinity($value) -and -not [double]::IsNaN($value)
+}
+
+$averaged = $tess.averaged
+if ($null -eq $averaged -or $averaged.passes -ne 10 -or
+    $averaged.bootstrap_replicates -ne 1000 -or $averaged.bootstrap_seed -ne 6932990 -or
+    $averaged.numeric_sha256 -notmatch '^[a-f0-9]{64}$') {
+    throw 'The Bartlett comparison is missing an audited 1,000-draw bootstrap.'
+}
+$group = $averaged.rectangular
+if ($null -eq $group -or $group.minimum_frequency -le 0 -or
+    $group.minimum_frequency -ge $group.maximum_frequency -or
+    $group.datasets.kepler.n -ne 49) {
+    throw 'Invalid averaged comparison band.'
+}
+foreach ($key in @('kepler','s46','s91')) {
+    $dataset = $group.datasets.$key
+    $fit = $dataset.fit
+    $bins = [Math]::Floor($dataset.n / 2) + 1
+    if ($dataset.m -lt 2 -or $dataset.delta_f -le 0 -or $dataset.duration_days -le 0 -or
+        $dataset.intervals.Count -ne $dataset.m -or $dataset.frequency.Count -ne $bins -or
+        $dataset.mean.Count -ne $bins -or $dataset.sem.Count -ne $bins -or $dataset.std.Count -ne $bins -or
+        $dataset.audit.max_parseval_relative -ge 1e-10 -or
+        $dataset.audit.max_dft_error -gt 1e-8 -or $dataset.audit.max_scipy_error -gt 1e-8 -or
+        $null -eq $fit.c_identified -or $fit.c -le 0 -or $fit.sigma_boot -le 0 -or
+        -not (Test-FiniteNumber $fit.a) -or -not (Test-FiniteNumber $fit.log_n) -or
+        -not (Test-FiniteNumber $fit.log_c) -or -not (Test-FiniteNumber $fit.p16) -or
+        -not (Test-FiniteNumber $fit.median) -or -not (Test-FiniteNumber $fit.p84) -or
+        $fit.p16 -gt $fit.median -or $fit.median -gt $fit.p84) {
+        throw "Invalid averaged PSD or fit: $key."
+    }
+    if ($key -ne 'kepler') {
+        $difference = $group.contrasts.$key
+        if ($null -eq $difference.interpretable -or
+            -not (Test-FiniteNumber $difference.separation_sigma) -or $difference.separation_sigma -lt 0 -or
+            [Math]::Abs($dataset.duration_days - $group.datasets.kepler.duration_days) -gt $dataset.step_days / 2) {
+            throw "Invalid averaged spectrum comparison: $key."
+        }
+        $resources += Get-GraphResource $group.images.$key $tessRoot 'Pair_'
+    }
+}
 
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
+$manifest = Join-Path $PSScriptRoot 'Studio.manifest'
 $sources = @('QuasarPulse.cs','MathematicsPanel.cs','StudioTheme.cs') |
     ForEach-Object { Join-Path $PSScriptRoot $_ }
 $outputDirectory = Split-Path -Parent ([IO.Path]::GetFullPath($OutputPath))
 $packagedFourier = Join-Path $outputDirectory ([IO.Path]::GetRandomFileName())
+$packagedComparison = Join-Path $outputDirectory ([IO.Path]::GetRandomFileName())
 try {
+    # Keep the optional research calculation in the audited workspace only.
+    $averaged.PSObject.Properties.Remove('hann')
+    [IO.File]::WriteAllText($packagedComparison, (ConvertTo-Json -InputObject $tess -Depth 20 -Compress))
     [IO.File]::WriteAllText($packagedFourier, (ConvertTo-Json -InputObject $fourier -Depth 10 -Compress))
-    $resources += "/resource:$packagedFourier,fourier.json"
-    & $compiler /nologo /target:winexe /optimize+ /codepage:65001 "/out:$OutputPath" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll $resources $sources
+    $resources += "/resource:$packagedComparison,comparison.json", "/resource:$packagedFourier,fourier.json"
+    & $compiler /nologo /target:winexe /optimize+ /codepage:65001 "/win32manifest:$manifest" "/out:$OutputPath" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Web.Extensions.dll $resources $sources
     if ($LASTEXITCODE -ne 0) { throw "C# compilation failed ($LASTEXITCODE)." }
 } finally {
     [IO.File]::Delete($packagedFourier)
+    [IO.File]::Delete($packagedComparison)
 }

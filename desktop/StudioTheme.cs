@@ -16,12 +16,25 @@ namespace QuasarPulse
         internal static readonly Color Muted = Color.FromArgb(160, 181, 207);
         internal static readonly Color Accent = Color.FromArgb(117, 228, 230);
         internal static readonly Color Violet = Color.FromArgb(189, 173, 255);
+        private static readonly float SystemScale = ReadSystemScale();
+
+        private static float ReadSystemScale()
+        {
+            using (var graphics = Graphics.FromHwnd(IntPtr.Zero))
+                return graphics.DpiY / 96f;
+        }
+
+        internal static int ScalePixels(int logical)
+        {
+            return (int)Math.Round(logical * SystemScale);
+        }
 
         internal static void StyleSelector(ComboBox selector)
         {
             selector.FlatStyle = FlatStyle.Flat;
             selector.DrawMode = DrawMode.OwnerDrawFixed;
             selector.ItemHeight = 24;
+            selector.HandleCreated += delegate { selector.ItemHeight = ScalePixels(24); };
             selector.BackColor = Raised;
             selector.ForeColor = Ink;
             selector.DrawItem += delegate(object sender, DrawItemEventArgs e) {
@@ -47,7 +60,8 @@ namespace QuasarPulse
             toggle.FlatStyle = FlatStyle.Flat;
             toggle.UseVisualStyleBackColor = false;
             toggle.AutoSize = false;
-            toggle.Size = new Size(TextRenderer.MeasureText(toggle.Text, toggle.Font).Width + 26, 30);
+            int textWidth = (int)Math.Ceiling(TextRenderer.MeasureText(toggle.Text, toggle.Font).Width / SystemScale);
+            toggle.Size = new Size(textWidth + 26, 30);
             toggle.Margin = new Padding(7, 2, 0, 2);
             toggle.TextAlign = ContentAlignment.MiddleCenter;
             toggle.FlatAppearance.BorderColor = Stroke;
@@ -150,6 +164,44 @@ namespace QuasarPulse
         protected override void OnMouseUp(MouseEventArgs e) { pressed = false; Invalidate(); base.OnMouseUp(e); }
         protected override void OnGotFocus(EventArgs e) { Invalidate(); base.OnGotFocus(e); }
         protected override void OnLostFocus(EventArgs e) { Invalidate(); base.OnLostFocus(e); }
+    }
+
+    internal sealed class SharpPicture : PictureBox
+    {
+        internal SharpPicture()
+        {
+            SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            if (Image == null || ClientSize.Width < 2 || ClientSize.Height < 2)
+                return;
+            float scale = Math.Min((float)ClientSize.Width / Image.Width, (float)ClientSize.Height / Image.Height);
+            int width = Math.Max(1, (int)Math.Round(Image.Width * scale));
+            int height = Math.Max(1, (int)Math.Round(Image.Height * scale));
+            var destination = new Rectangle((ClientSize.Width - width) / 2, (ClientSize.Height - height) / 2, width, height);
+            if (destination.Size == Image.Size)
+            {
+                e.Graphics.DrawImageUnscaled(Image, destination.Location);
+                return;
+            }
+            GraphicsState state = e.Graphics.Save();
+            try
+            {
+                e.Graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                e.Graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                using (var edges = new System.Drawing.Imaging.ImageAttributes())
+                {
+                    edges.SetWrapMode(WrapMode.TileFlipXY);
+                    e.Graphics.DrawImage(Image, destination, 0, 0, Image.Width, Image.Height, GraphicsUnit.Pixel, edges);
+                }
+            }
+            finally
+            {
+                e.Graphics.Restore(state);
+            }
+        }
     }
 
     internal sealed class OrbitMark : Control

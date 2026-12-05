@@ -166,8 +166,62 @@ def prepare() -> None:
                             for key, name in images.items()}
     manifest = {"passes": config["release"]["audit_passes"], "tic": settings["tic"],
                 "coverage_url": settings["coverage_url"], "records": records}
-    write_json(data / "comparison.json", manifest)
+    output = data / "comparison.json"
+    if output.exists():
+        previous = read_json(output)
+        previous_signature = [(row["sector"], row["numeric_sha256"]) for row in previous["records"]]
+        signature = [(row["sector"], row["numeric_sha256"]) for row in records]
+        if "averaged" in previous and previous_signature == signature:
+            manifest["averaged"] = previous["averaged"]
+    write_json(output, manifest)
     write_report(data / "VERIFICATION.md", manifest)
+
+
+def averaged_report_lines(averaged: dict) -> list[str]:
+    lines = ["", "## Spriemerované periodogramy · Bartlettova metóda", "",
+             f"Audit **{averaged['passes']}×** so zhodným SHA-256 `{averaged['numeric_sha256']}`.",
+             f"Bootstrap **{averaged['bootstrap_replicates']}** prevzorkovaní úsekov, základný seed `{averaged['bootstrap_seed']}`.",
+             "Kepler má 49 meraní na úsek. Prvý koš každého prístroja zodpovedá približne jednému dňu. "
+             "Konce intervalov v tabuľke označujú čas posledného merania. Efektívna dĺžka FFT je NΔt.",
+             "Fit A sa vzťahuje na zložku N·fᴬ modelu N·fᴬ + C. Interval 16–84 % a σ z bootstrapu "
+             "sú opisné. Susedné úseky môžu byť korelované.", ""]
+    for mode in ("rectangular", "hann"):
+        group = averaged[mode]
+        lines += [f"### {'Bez okna' if mode == 'rectangular' else 'Hannovo okno'}", "",
+                  "| Dáta | M | N | Δf [d⁻¹] | A fitu | Medián A (16–84 %) | σ boot | Formálna chyba A | C | Šum z rozdielov | Priamka celé pásmo | Priamka nad 3× šumom |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        def slope(line):
+            return (f"{line['a']:.4f} ± {line['formal_a_stderr']:.4f} ({line['points']} košov)"
+                    if line["a"] is not None else f"príliš málo ({line['points']} košov)")
+        for key, d in group["datasets"].items():
+            fit = d["fit"]
+            c = f"{fit['c']:.3e}" if fit["c_identified"] else "neurčené"
+            formal = f"{fit['formal_a_stderr']:.4f}" if fit["formal_a_stderr"] is not None else "neurčená"
+            lines.append(f"| {key} | {d['m']} | {d['n']} | {d['delta_f']:.6f} | {fit['a']:.4f} | "
+                         f"{fit['median']:.4f} ({fit['p16']:.4f} až {fit['p84']:.4f}) | "
+                         f"{fit['sigma_boot']:.4f} | {formal} | {c} | {d['adjacent_noise']:.3e} | "
+                         f"{slope(d['all_bin_line'])} | {slope(d['above_3x_line'])} |")
+        lines.append("")
+        for key, contrast in group["contrasts"].items():
+            certainty = ("orientačné porovnanie" if contrast["interpretable"] else "slabo určený sklon")
+            lines.append(f"- {key.upper()}, rozdiel mediánov ÷ kombinované σ: {contrast['separation_sigma']:.3f} "
+                         f"({certainty}).")
+        lines.append("")
+        for key, d in group["datasets"].items():
+            audit = d["audit"]
+            lines.append(f"- {key}, seed {d['fit']['bootstrap_seed']}, "
+                         f"Δ DFT {audit['max_dft_error']:.3e}, Δ SciPy {audit['max_scipy_error']:.3e}, "
+                         f"Parseval {audit['max_parseval_relative']:.3e}.")
+        lines.append("")
+    lines += ["### Použité súvislé úseky", "",
+              "| Dáta | Štvrťrok alebo sektor | Začiatok BKJD/BTJD | Koniec BKJD/BTJD |",
+              "|---|---|---:|---:|"]
+    for key, d in averaged["rectangular"]["datasets"].items():
+        for row in d["intervals"]:
+            clock = "bkjd" if key == "kepler" else "btjd"
+            origin = f"Q{row['quarter']}" if key == "kepler" else f"S{row['sector']}"
+            lines.append(f"| {key} | {origin} | {row[f'start_{clock}']:.9f} | {row[f'end_{clock}']:.9f} |")
+    return lines
 
 
 def write_report(destination: Path, manifest: dict) -> None:
@@ -225,7 +279,9 @@ def write_report(destination: Path, manifest: dict) -> None:
                  "Orientačný odhad bieleho šumu TESS je Δt krát výberový rozptyl rozdielov susedných "
                  "meraní relatívneho toku. Pri nezávislých chybách to zodpovedá 2σ²Δt. Do rozdielov môžu vstúpiť "
                  "aj rýchle zmeny jasnosti a prístrojové efekty.", ""])
-    destination.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    if "averaged" in manifest:
+        rows.extend(averaged_report_lines(manifest["averaged"]))
+    destination.write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
