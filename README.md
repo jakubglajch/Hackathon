@@ -8,6 +8,10 @@ V projekte `HackathonKvazar` dvojklikom spusti **Zw 229-15 a 3C 273 - Studio.exe
 - **Svetelné krivky** zobrazia pôvodné časy a oranžovo označia vybrané intervaly. Každý prístroj má svoju časovú referenciu BJD_TDB.
 - **Fourierova analýza** má amplitúdu a výkon jednotlivých štvrťrokov Keplera. **Matematika** začína Eulerovým vzorcom a vysvetľuje, ako z neho vychádza FFT a ako čítať spektrum.
 
+## Prezentácia
+
+[Fourierova analýza optickej variability (PPTX, 11 snímok)](docs/Fourierova-analyza-optickej-variability.pptx): prečo porovnávame Zw 229-15 a 3C 273, dáta z MAST, výber súvislých úsekov, FFT, porovnanie v spoločnom frekvenčnom pásme, grafy log P / log f a záver.
+
 ## Dáta
 
 MAST identifikuje 3C 273 ako TIC 377297839 a TESScut uvádza sektory 46 a 91. Pre S46 je použitý pôvodný dvojminútový SPOC SAP. Pre S91 je použitá fotometria z kalibrovaného výrezu TESScut s kadenciou 200 s. Súčet pixelov v apertúre má odčítaný lokálny medián pozadia z prstenca. Kontrola používa ďalšiu apertúru aj ďalší prstenec. [Dokumentácia MAST](https://archive.stsci.edu/missions-and-data/tess/data-products.html) · [TESScut](https://mast.stsci.edu/tesscut/)
